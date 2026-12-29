@@ -1,0 +1,27 @@
+LIBRARY RXCOMM
+EXPORTS
+RxCommClearBreak
+RxCommClearError
+RxCommClose
+RxCommConfigDialog
+RxCommDropFuncs
+RxCommEscapeFunction
+RxCommFlush
+RxCommGetMask
+RxCommGetModemStatus
+RxCommGetState
+RxCommGetTimeouts
+RxCommInit
+RxCommLoadFuncs          
+RxCommOpen
+RxCommPurge
+RxCommRead
+RxCommSetBreak
+RxCommSetMask
+RxCommSetState
+RxCommSetTimeouts
+RxCommSetup
+RxCommTransmitChar
+RxCommVersion
+RxCommWaitEvent
+RxCommWrite

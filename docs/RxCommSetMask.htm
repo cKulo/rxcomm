@@ -1,0 +1,76 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommSetMask</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommSetMask</h1>
+
+<P>Sets the events that <A HREF="rxcomwait.htm">RxCommWaitEvent</A> waits on by default.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommSetMask(<FONT class=opt>port</FONT>, <FONT class=req>events</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>events</FONT> are the events to be monitored. This can be any or all of the following values, each separated by a space: 
+
+<P><TABLE>
+<TR><TH class=dt>Value</TH><TH class=dd>Tells RxCommWaitEvent to monitor when...</TH>
+<TR><TD class=dt>EV_BREAK</TD>
+<TD class=dd>A break is detected on input.</TD></TR>
+<TR><TD class=dt>EV_CTS</TD>
+<TD class=dd>The CTS (clear-to-send) signal changes state.</TD></TR>
+<TR><TD class=dt>EV_DSR</TD>
+<TD class=dd>The DSR (data-set-ready) signal changes state.</TD></TR>
+<TR><TD class=dt>EV_ERR</TD>
+<TD class=dd>A line-status error occurs. Line-status errors are CE_FRAME, CE_OVERRUN, and CE_RXPARITY.</TD></TR>
+<TR><TD class=dt>EV_RING</TD>
+<TD class=dd>A ring indicator is detected.</TD></TR>
+<TR><TD class=dt>EV_RLSD</TD>
+<TD class=dd>The RLSD (receive-line-signal-detect) signal changes state.</TD></TR>
+<TR><TD class=dt>EV_RXCHAR</TD>
+<TD class=dd>A character is received and placed in the input buffer (to be read with RxCommRead).</TD></TR>
+<TR><TD class=dt>EV_RXFLAG</TD>
+<TD class=dd>An event character is received and placed in the input buffer. You set which is the event character using <A HREF="RxCommSetState.htm">RxCommSetState</A>.</TD></TR>
+<TR><TD class=dt>EV_TXEMPTY</TD>
+<TD class=dd>The last character in the output buffer was sent. This is applicable only if using overlapped I/O.</TD></TR>
+</TABLE>
+
+<P>If <FONT class=opt>events</FONT> is omitted, then the events which are monitored default to all of the above.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure setting the events to monitor.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<h2>Example</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Set RxCommWaitEvent to monitor EV_RING and/or EV_RXCHAR events by default */</FONT>
+rc = <FONT class=func>RxCommSetMask</FONT>(port, <FONT class=str>'EV_RING EV_RXCHAR'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommSetMask failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Wait for EV_RING and/or EV_RXCHAR events. Note: We omit the second
+    * arg to RxCommWaitEvent to use the defaults set by RxCommSetMask
+    */</FONT>
+   events = <FONT class=func>RxCommWaitEvent</FONT>(port)
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+
+</BODY>
+</HTML>

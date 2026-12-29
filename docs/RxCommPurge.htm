@@ -1,0 +1,56 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommPurge</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommPurge</h1>
+
+<P>Discards all characters from the output and/or input buffers of the port, and terminates all reads/writes.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommPurge(<FONT class=opt>port</FONT><FONT class=req>, options</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>options</FONT> are any or all of the following, each separated by a space:
+
+<P><TABLE>
+<TR><TH class=dt>Value</TH><TH class=dd>Meaning</TH>
+<TR><TD class=dt>PURGE_TXABORT</TD>
+<TD class=dd>Terminates all outstanding overlapped write operations and returns immediately, even if the write operations have not been completed.</TD></TR>
+<TR><TD class=dt>PURGE_RXABORT</TD>
+<TD class=dd>Terminates all outstanding overlapped read operations and returns immediately, even if the read operations have not been completed.</TD></TR>
+<TR><TD class=dt>PURGE_TXCLEAR</TD>
+<TD class=dd>Clears the output buffer.</TD></TR>
+<TR><TD class=dt>PURGE_RXCLEAR</TD>
+<TD class=dd>Clears the input buffer.</TD></TR>
+</TABLE>
+
+<P>If omitted, <FONT class=opt>options</FONT> defaults to "PURGE_RXCLEAR".
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure purging the input/output.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>PURGE_TXABORT, PURGE_RXABORT, and PURGE_TXCLEAR are only effective if you use overlapped I/O for RxCommRead or RxCommWrite. Note that RxComm doesn't currently support overlapped I/O.
+
+<h2>Example</h2>
+
+<PRE><CODE>
+<FONT class=com>/* Clear both the input and output buffers */</FONT>
+rc = <FONT class=func>RxCommPurge</FONT>(port, "PURGE_TXCLEAR PURGE_RXCLEAR")
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommPurge failed:'</FONT> RxCommError
+</CODE></PRE>
+</BODY>
+</HTML>

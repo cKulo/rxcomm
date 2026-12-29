@@ -1,0 +1,369 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: Sample REXX Script</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>Sample REXX Script</h1>
+
+<PRE><CODE CLASS=REXX>
+
+<FONT class=com>/* Example of RxComm usage */</FONT>
+<FONT class=com>/* Here is the name of the COM port we will open */</FONT>
+PortName = <FONT class=str>"COM1"</FONT>
+
+<FONT class=stmt>say</FONT> <FONT class=str>"Initializing RXCOMM ================================="</FONT>
+
+
+err = <FONT class=func>RXFUNCADD</FONT>(<FONT class=str>"RxCommLoadFuncs"</FONT>, <FONT class=str>"rxcomm"</FONT>, <FONT class=str>"RxCommLoadFuncs"</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then do</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>"Failure loading RxComm!"</FONT>
+
+   <FONT class=com>/* Note: if using the Regina or Regina REXX interpreters, you can
+    * get a more informative error message by replacing the above with:
+    *
+    * say"Rxcomm DLL failure:" RXFUNCERRMSG()
+    */</FONT>
+   <FONT class=com>/*return*/</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=com>/* Load all the other RxComm functions */</FONT>
+err = <FONT class=func>RxCommLoadFuncs</FONT>()
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then do</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>"Failure loading RxComm functions:"</FONT> err
+   <FONT class=com>/*<FONT class=stmt>return</FONT>*/</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT> <FONT class=str>"Using RxComm version"</FONT> <FONT class=func>RxCommVersion()</FONT>
+
+<FONT class=com>/* co manual error-checking <FONT class=stmt>if</FONT> an RxComm function fails */</FONT>
+err = <FONT class=func>RxCommInit</FONT>(, , 1)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then do</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>"Failure initializing RxComm:"</FONT> RxCommError
+   <FONT class=stmt>return</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Opening"</FONT> PortName <FONT class=str>"========================================"</FONT>
+PortHandle = <FONT class=func>RxCommOpen</FONT>(PortName)
+<FONT class=stmt>if</FONT> PortHandle == -1 <FONT class=stmt>then do</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>"RxCommOpen failed:"</FONT> RxCommError
+   <FONT class=stmt>return</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Calling RxCommGetModemStatus ========================"</FONT>
+err = <FONT class=func>RxCommGetModemStatus</FONT>()
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> RxCommError
+             <FONT class=stmt>else</FONT> <FONT class=stmt>call</FONT> ModemStatus
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Calling RxCommClearError ============================"</FONT>
+err = <FONT class=func>RxCommClearError</FONT>(, <FONT class=str>"CommError."</FONT>, <FONT class=str>"CommStat."</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> RxCommError
+<FONT class=stmt>else</FONT> co
+   <FONT class=stmt>call</FONT> CommError <FONT class=str>"CommError."</FONT>
+   <FONT class=stmt>call</FONT> CommStat  <FONT class=str>"CommStat."</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Calling RxCommGetState =============================="</FONT>
+err = <FONT class=func>RxCommGetState</FONT>(, <FONT class=str>"dcb!."</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> RxcommError
+<FONT class=stmt>call</FONT> Dcb <FONT class=str>"dcb!."</FONT>
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Calling RxCommGetMask/RxCommSetMask ================="</FONT>
+err = <FONT class=func>RxCommGetMask</FONT>(, <FONT class=str>"CommMask."</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"RxCommGetMask failed:"</FONT> RxcommError
+<FONT class=stmt>else</FONT> co
+   <FONT class=stmt>say</FONT> <FONT class=str>"  Initial settings of events:"</FONT>
+   <FONT class=stmt>call</FONT> CommMask <FONT class=str>"CommMask."</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"   Setting the following events:"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_RXFLAG"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_TXEMPTY"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_CTS"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_DSR"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_RLSD"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_BREAK"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_ERR"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_PERR"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_EVENT1"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     EV_EVENT2"</FONT>
+err = <FONT class=func>RxCommSetMask</FONT>(, <FONT class=str>"EV_RXFLAG EV_TXEMPTY EV_CTS EV_DSR EV_RLSD EV_BREAK EV_ERR EV_PERR EV_EVENT1 EV_EVENT2"</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"RxCommSetMask failed:"</FONT> RxcommError
+
+err = <FONT class=func>RxCommGetMask</FONT>(, <FONT class=str>"CommMask."</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> RxcommError
+<FONT class=stmt>else</FONT> co
+   <FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"  New settings of events:"</FONT>
+   <FONT class=stmt>call</FONT> CommMask <FONT class=str>"CommMask."</FONT>
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Setting/Retrieving Timeouts ========================="</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"   Setting to:"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     ReadIntervalTimeout = 11"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     ReadTotalTimeoutMultiplier = 12"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     ReadTotalTimeoutConstant = 13"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     WriteTotalTimeoutMultiplier = 0"</FONT>
+<FONT class=stmt>say</FONT> <FONT class=str>"     WriteTotalTimeoutConstant = 0"</FONT>
+err = <FONT class=func>RxCommSetTimeouts</FONT>(, 11, 12, 13, 0, 0)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"RxCommSetTimeouts failed:"</FONT> RxcommError
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"   Retrieved values:"</FONT>
+err = <FONT class=func>RxCommGetTimeouts</FONT>(, <FONT class=str>"CommTimeouts."</FONT>)
+<FONT class=stmt>if</FONT> err \== 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"RxCommGetTimeouts failed:"</FONT> RxcommError
+             <FONT class=stmt>else</FONT> <FONT class=stmt>call</FONT> CommTimeouts <FONT class=str>"CommTimeouts."</FONT>
+err = <FONT class=func>RxCommSetTimeouts</FONT>(, 66, 1, 500, 0, 0)
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Sending ATZ command to modem on"</FONT> PortName <FONT class=str>"================"</FONT>
+crlf = D2C(13)<FONT class=str>""</FONT>D2C(10)
+Remaining = 0
+pending = <FONT class=func>RxCommWrite</FONT>(, 0, <FONT class=str>"ATZ"</FONT>crlf)
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Retrieving response from modem on"</FONT> PortName <FONT class=str>"=============="</FONT>
+input = <FONT class=func>RxCommRead</FONT>(, 100)
+<FONT class=stmt>say</FONT> <FONT class=str>"Response ="</FONT> input
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"   Error and status from RxCommClearError:"</FONT>
+err = <FONT class=func>RxCommClearError</FONT>(, <FONT class=str>"CommErr."</FONT>, <FONT class=str>"CommStat."</FONT>)
+<FONT class=stmt>call</FONT> CommError <FONT class=str>"CommErr."</FONT>
+<FONT class=stmt>call</FONT> CommStat <FONT class=str>"CommStat."</FONT>
+
+input = <FONT class=func>RxCommRead</FONT>()
+
+<FONT class=stmt>say</FONT>;<FONT class=stmt>say</FONT> <FONT class=str>"Press any key to continue ..."</FONT>
+<FONT class=stmt>parse pull</FONT>
+<FONT class=stmt>return</FONT>
+
+
+rc = <FONT class=func>RxCommSetTimeouts</FONT>( PortHandle, 0, 0, 0, 0, 0)
+pendung = <FONT class=func>RxCommWrite</FONT>( PortHandle, 0, <FONT class=str>"ATM1L3DT066911"</FONT>crlf )
+input = <FONT class=func>RxCommRead</FONT>( PortHandle )
+
+input = <FONT class=str>""</FONT>
+co forever
+   Event = <FONT class=func>RxCommWaitEvent</FONT>( PortHandle, <FONT class=str>"1FFF"</FONT> ) <FONT class=com>/*bitor(bitor(bitor(0, EV_DSR), EV_RXCHAR), EV_RXFLAG) )*/</FONT>
+<FONT class=stmt>call</FONT> SysDumpVariables
+   rc = <FONT class=func>RxCommGetMask</FONT>( PortHandle, <FONT class=str>"CommMask."</FONT>)
+<FONT class=stmt>call</FONT> <FONT class=func>SysDumpVariables</FONT>
+   <FONT class=stmt>say</FONT> CommMask.Mask
+   input = input || <FONT class=func>RxCommRead</FONT>( PortHandle )
+
+   <FONT class=stmt>if</FONT> bitand(Event, EV_RXCHAR) = EV_RXCHAR <FONT class=stmt>then do</FONT>
+      input = input || RxCommRead( PortHandle )
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event, EV_RXFLAG) = EV_RXFLAG <FONT class=stmt>then do</FONT>
+      input = input || RxCommRead( PortHandle )
+      <FONT class=stmt>if</FONT> pos(<FONT class=str>"ID="</FONT>,input) > 0 <FONT class=stmt>then do</FONT>
+         pending = RxCommWrite( PortHandle, 0, d2c(13) )
+         <FONT class=stmt>end</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event, EV_TXEMPTY) = EV_TXEMPTY <FONT class=stmt>then do</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event, EV_CTS) = EV_CTS <FONT class=stmt>then do</FONT>
+<FONT class=com>/*      pending = RxCommWrite( PortHandle, 0, d2c(13) )</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_DSR) = EV_DSR <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_DSR */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_RLSD) = EV_RLSD <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_RLSD */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_BREAK) = EV_BREAK <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_BREAK */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_ERR) = EV_ERR <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_ERR */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_RING) = EV_RING <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_RING */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_PERR) = EV_PERR <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_PERR */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_RX80FULL) = EV_RX80FULL <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_RX80FULL */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_EVENT1) = EV_EVENT1 <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_EVENT1 */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> bitand(Event,EV_EVENT2) = EV_EVENT2 <FONT class=stmt>then do</FONT>  <FONT class=com>/* EV_EVENT2 */</FONT>
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>if</FONT> pos(<FONT class=str>"NO CARRIER"</FONT>,input) > 0 <FONT class=stmt>then</FONT> <FONT class=stmt>return</FONT> -1
+   <FONT class=stmt>if</FONT> pos(<FONT class=str>"BUSY"</FONT>,input) > 0 <FONT class=stmt>then</FONT> <FONT class=stmt>return</FONT> -1
+   <FONT class=stmt>end</FONT>
+
+input = <FONT class=func>RxCommRead</FONT>( PortHandle, 1)
+input = <FONT class=func>RxCommRead</FONT>( PortHandle )
+
+do forever
+   <FONT class=stmt>call</FONT> Sleep 1
+   <FONT class=stmt>if</FONT> <FONT class=func>RxCommClearError</FONT>(PortHandle, <FONT class=str>"MM."</FONT>) > 0 <FONT class=stmt>then do</FONT>
+      <FONT class=stmt>say</FONT> MM.cbInQue
+      <FONT class=stmt>say</FONT> MM.cbOutQue
+      input = <FONT class=func>RxCommRead</FONT>(PortHandle)
+      leave
+      <FONT class=stmt>end</FONT>
+   <FONT class=stmt>end</FONT></FONT>
+
+<FONT class=stmt>say</FONT> <FONT class=str>"Press any key to continue ..."</FONT>
+<FONT class=stmt>parse pull</FONT>
+input = <FONT class=func>RxCommRead</FONT>( PortHandle)
+
+<FONT class=stmt>call</FONT> Sleep 1
+pending = <FONT class=func>RxCommWrite</FONT>( PortHandle, 0, d2c(13)d2c(13) )
+
+rc = <FONT class=func>RxCommSetTimeouts</FONT>( PortHandle, 0, 0, 0, 0, 0)
+input = <FONT class=func>RxCommRead</FONT>( PortHandle, 5 )
+input = <FONT class=func>RxCommRead</FONT>( PortHandle )
+
+exit
+
+pending = <FONT class=func>RxCommWrite</FONT>( PortHandle, 0, d2c(13) )
+
+<FONT class=stmt>call</FONT> Sleep 1
+input = <FONT class=func>RxCommRead</FONT>( PortHandle)
+pending = <FONT class=func>RxCommWrite</FONT>( PortHandle, 0, d2c(13) )
+
+<FONT class=stmt>call</FONT> Sleep 1
+input = <FONT class=func>RxCommRead</FONT>( PortHandle)
+pending = <FONT class=func>RxCommWrite</FONT>( PortHandle, 0, d2c(13) )
+
+rc = <FONT class=func>RxCommClose</FONT>( PortHandle )
+<FONT class=stmt>say</FONT> PortHandle
+
+<FONT class=stmt>call</FONT> <FONT class=func>RxCommDropFuncs</FONT>
+
+<FONT class=stmt>return</FONT>
+
+CommError:
+   <FONT class=stmt>parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Dns ="</FONT> value(StemName<FONT class=str>"CE_Dns"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Ioe ="</FONT> value(StemName<FONT class=str>"CE_Ioe"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Oop ="</FONT> value(StemName<FONT class=str>"CE_Oop"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Pto ="</FONT> value(StemName<FONT class=str>"CE_Pto"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Mode ="</FONT> value(StemName<FONT class=str>"CE_Mode"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Break ="</FONT> value(StemName<FONT class=str>"CE_Break"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Frame ="</FONT> value(StemName<FONT class=str>"CE_Frame"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Rxover ="</FONT> value(StemName<FONT class=str>"CE_Rxover"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Txfull ="</FONT> value(StemName<FONT class=str>"CE_Txfull"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Overrun ="</FONT> value(StemName<FONT class=str>"CE_Overrun"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CE_Rxparity ="</FONT> value(StemName<FONT class=str>"CE_Rxparity"</FONT>)
+   <FONT class=stmt>return</FONT>
+
+CommStat:
+   <FONT class=stmt>parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fCtsHold ="</FONT> value(StemName<FONT class=str>"fCtsHold"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fDsrHold ="</FONT> value(StemName<FONT class=str>"fDsrHold"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fRlsdHold ="</FONT> value(StemName<FONT class=str>"fRlsdHold"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fXoffHold ="</FONT> value(StemName<FONT class=str>"fXoffHold"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fXoffSent ="</FONT> value(StemName<FONT class=str>"fXoffSent"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fEof ="</FONT> value(StemName<FONT class=str>"fEof"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fTxim ="</FONT> value(StemName<FONT class=str>"fTxim"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   cbInQue ="</FONT> value(StemName<FONT class=str>"cbInQue"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   cbOutQue ="</FONT> value(StemName<FONT class=str>"cbOutQue"</FONT>)
+   <FONT class=stmt>return</FONT>
+
+CommMask:
+   <FONT class=stmt>Parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"   Mask ="</FONT> value(StemName<FONT class=str>"Mask"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   BREAK ="</FONT> value(StemName<FONT class=str>"BREAK"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   CTS ="</FONT> value(StemName<FONT class=str>"CTS"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   DSR ="</FONT> value(StemName<FONT class=str>"DSR"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   ERR ="</FONT> value(StemName<FONT class=str>"ERR"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   EVENT1 ="</FONT> value(StemName<FONT class=str>"EVENT1"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   EVENT2 ="</FONT> value(StemName<FONT class=str>"EVENT2"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   PERR ="</FONT> value(StemName<FONT class=str>"PERR"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   RING ="</FONT> value(StemName<FONT class=str>"RING"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   RLSD ="</FONT> value(StemName<FONT class=str>"RLSD"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   RX80FULL ="</FONT> value(StemName<FONT class=str>"RX80FULL"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   RXCHAR ="</FONT> value(StemName<FONT class=str>"RXCHAR"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   RXFLAG ="</FONT> value(StemName<FONT class=str>"RXFLAG"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   TXEMPTY ="</FONT> value(StemName<FONT class=str>"TXEMPTY"</FONT>)
+   <FONT class=stmt>return</FONT>
+
+CommTimeouts:
+   <FONT class=stmt>Parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"     ReadIntervalTimeout ="</FONT> value(StemName<FONT class=str>"ReadIntervalTimeout"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"     ReadTotalTimeoutMultiplier ="</FONT> value(StemName<FONT class=str>"ReadTotalTimeoutMultiplier"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"     ReadTotalTimeoutConstant ="</FONT> value(StemName<FONT class=str>"ReadTotalTimeoutConstant"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"     WriteTotalTimeoutMultiplier ="</FONT> value(StemName<FONT class=str>"WriteTotalTimeoutMultiplier"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"     WriteTotalTimeoutConstant ="</FONT> value(StemName<FONT class=str>"WriteTotalTimeoutConstant"</FONT>)
+   <FONT class=stmt>return</FONT>
+
+ModemStatus:
+   <FONT class=stmt>Parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"   MASK ="</FONT> value(StemName<FONT class=str>"MASK"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   MS_CTS_ON ="</FONT> value(StemName<FONT class=str>"MS_CTS_ON"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   MS_DSR_ON ="</FONT> value(StemName<FONT class=str>"MS_DSR_ON"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   MS_RING_ON ="</FONT> value(StemName<FONT class=str>"MS_RING_ON"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   MS_RLSD_ON ="</FONT> value(StemName<FONT class=str>"MS_RLSD_ON"</FONT>)
+   <FONT class=stmt>return</FONT>
+
+Dcb:
+   <FONT class=stmt>Parse arg</FONT> StemName .
+   <FONT class=stmt>say</FONT> <FONT class=str>"   Baudrate ="</FONT> value(StemName<FONT class=str>"Baudrate"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fParity ="</FONT> value(StemName<FONT class=str>"fParity"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   XonLim ="</FONT> value(StemName<FONT class=str>"XonLim"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   XoffLim ="</FONT> value(StemName<FONT class=str>"XoffLim"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   ByteSize ="</FONT> value(StemName<FONT class=str>"ByteSize"</FONT>)
+
+   Parity = value(StemName<FONT class=str>"Parity"</FONT>)
+   <FONT class=stmt>select</FONT>
+      <FONT class=stmt>when</FONT> Parity = 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity "</FONT>(No parity)"</FONT>
+      <FONT class=stmt>when</FONT> Parity = 1 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity "</FONT>(Odd parity)"</FONT>
+      <FONT class=stmt>when</FONT> Parity = 2 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity "</FONT>(Even parity)"</FONT>
+      <FONT class=stmt>when</FONT> Parity = 3 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity "</FONT>(Mark parity)"</FONT>
+      <FONT class=stmt>when</FONT> Parity = 4 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity "</FONT>(Space parity)"</FONT>
+      <FONT class=stmt>otherwise</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   Parity ="</FONT> Parity
+      <FONT class=stmt>end</FONT>
+
+   StopBits = value(StemName<FONT class=str>"StopBits"</FONT>)
+   <FONT class=stmt>select</FONT>
+      <FONT class=stmt>when</FONT> StopBits = 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   StopBits ="</FONT> StopBits "</FONT>(One stop bit)"</FONT>
+      <FONT class=stmt>when</FONT> StopBits = 1 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   StopBits ="</FONT> StopBits "</FONT>(One and a half stop bits)"</FONT>
+      <FONT class=stmt>when</FONT> StopBits = 2 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   StopBits ="</FONT> StopBits "</FONT>(Two stop bits)"</FONT>
+      <FONT class=stmt>otherwise</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   StopBits ="</FONT> StopBits
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>say</FONT> <FONT class=str>"   XonChar ="</FONT> value(StemName<FONT class=str>"XonChar"</FONT>)   c2x(value(StemName<FONT class=str>"XonChar"</FONT>))
+   <FONT class=stmt>say</FONT> <FONT class=str>"   XoffChar ="</FONT> value(StemName<FONT class=str>"XoffChar"</FONT>)  c2x(value(StemName<FONT class=str>"XoffChar"</FONT>))
+   <FONT class=stmt>say</FONT> <FONT class=str>"   ErrorChar ="</FONT> value(StemName<FONT class=str>"ErrorChar"</FONT>) c2x(value(StemName<FONT class=str>"ErrorChar"</FONT>))
+   <FONT class=stmt>say</FONT> <FONT class=str>"   EofChar ="</FONT> value(StemName<FONT class=str>"EofChar"</FONT>)   c2x(value(StemName<FONT class=str>"EofChar"</FONT>))
+   <FONT class=stmt>say</FONT> <FONT class=str>"   EvtChar ="</FONT> value(StemName<FONT class=str>"EvtChar"</FONT>)   c2x(value(StemName<FONT class=str>"EvtChar"</FONT>))
+
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fOutxCtsFlow ="</FONT> value(StemName<FONT class=str>"fOutxCtsFlow"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fOutxDsrFlow ="</FONT> value(StemName<FONT class=str>"fOutxDsrFlow"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fDsrSensitivity ="</FONT> value(StemName<FONT class=str>"fDsrSensitivity"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fTXContinueOnXoff ="</FONT> value(StemName<FONT class=str>"fTXContinueOnXoff"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fOutX ="</FONT> value(StemName<FONT class=str>"fOutX"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fInX ="</FONT> value(StemName<FONT class=str>"fInX"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fNull ="</FONT> value(StemName<FONT class=str>"fNull"</FONT>)
+   <FONT class=stmt>say</FONT> <FONT class=str>"   fAbortOnError ="</FONT> value(StemName<FONT class=str>"fAbortOnError"</FONT>)
+
+   fRtsControl = value(StemName<FONT class=str>"fRtsControl"</FONT>)
+   <FONT class=stmt>select</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fRtsControl ="</FONT> fRtsControl <FONT class=str>"RTS line permanently disabled"</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 1 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fRtsControl ="</FONT> fRtsControl <FONT class=str>"RTS line permanently enabled"</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 2 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fRtsControl ="</FONT> fRtsControl <FONT class=str>"RTS handshaking enabled"</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 3 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fRtsControl ="</FONT> fRtsControl <FONT class=str>"RTS line is high during transmission"</FONT>
+      <FONT class=stmt>otherwise</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fRtsControl ="</FONT> fRtsControl
+      <FONT class=stmt>end</FONT>
+
+   fDtrControl = value(StemName<FONT class=str>"fDtrControl"</FONT>)
+   <FONT class=stmt>select</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 0 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fDtrControl ="</FONT> fDtrControl <FONT class=str>"DTR line permanently disabled"</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 1 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fDtrControl ="</FONT> fDtrControl <FONT class=str>"DTR line permanently enabled"</FONT>
+      <FONT class=stmt>when</FONT> fRtsControl = 2 <FONT class=stmt>then</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fDtrControl ="</FONT> fDtrControl <FONT class=str>"DTR handshaking enabled"</FONT>
+      <FONT class=stmt>otherwise</FONT> <FONT class=stmt>say</FONT> <FONT class=str>"   fDtrControl ="</FONT> fDtrControl
+      <FONT class=stmt>end</FONT>
+
+   <FONT class=stmt>return</FONT>
+
+</CODE></PRE>
+</BODY>
+</HTML>

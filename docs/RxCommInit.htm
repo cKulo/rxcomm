@@ -1,0 +1,41 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommInit</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommInit</h1>
+
+<P>Initializes some constant variables in your script, and sets how RxComm handles errors.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommInit(<FONT class=opt>'constants'</FONT>, <FONT class=opt>userNumber</FONT>, <FONT class=opt>useRxCommError</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>constants</FONT> is used only when you don't pass a 1 for <FONT COLOR=RED>useRxCommError</FONT>. This should only be used for old scripts that depend upon old style error reporting (ie, using the variable named <B>Error</B> instead of <B>RxCommError</B>) and old style arguments (ie, bitmasks passed to RxCommSetMask, RxCommWaitEvent, RxComPurge, etc, instead of option strings). You can omit this arg otherwise.
+
+<P><FONT class=opt>userNumber</FONT> is the USER condition number to raise if an RxComm function fails. For example, passing a 1 will use USER condition 1. Omitting this arg will mean that RxComm functions do not raise a condition, and you will have to be manually check the returns from functions to detect any errors. This is applicable only if using the Reginald REXX interpreter.
+
+<P><FONT class=opt>useRxCommError</FONT> is a 1 if you wish RxComm to use new style error reporting and arguments. You should pass a 1 unless you have an old script that depends upon old style error reporting and old style arguments.
+
+<h2>Returns</h2>
+
+<P>0 if success.
+
+<h2>Notes</h2>
+
+<P>There are some RxComm functions that do not raise USER condition even for an error. They are RxCommLoadFuncs, RxCommDropFuncs, and RxCommVersion.
+
+<P>You can call RxCommInit repeatedly to change the USER condition, or turn it off.
+
+<P>For old style arguments, various constant variables will be set (which you can pass to other RxComm functions that change settings on the port). These are meant to be used in lieu of hard-coding numeric values in your script. For example, RxCommInit sets the value of the variable named <B>PURGE_RXCLEAR</B> to the value 8. So, instead of passing the value 8 for the options arg to RxCommPurge, you can pass the value of the variable PURGE_RXCLEAR.
+
+<P>If <FONT COLOR=RED>constants</FONT> is supplied, then RxCommInit prepends that to the name of the variable. For example, if you pass '!', then RxCommInit sets the variable <B>!PURGE_RXCLEAR</B>. If you pass 'myvar.!', then RxCommInit sets the variable <B>myvar.!PURGE_RXCLEAR</B>.
+
+<P>Note that RxCommInit does not set any variables if you pass an <FONT COLOR=RED>useRxCommError</FONT> of 1. Instead, where appropriate, you will pass option strings to all of the functions instead of numbers.
+
+</BODY>
+</HTML>

@@ -1,0 +1,78 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: Handling errors</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>Handling errors</h1>
+
+<p>For the majority of RxComm functions, they return one of the following three values:
+
+<PRE> <B>0</B> indicates that the function succeeded.
+<B>-1</B> indicates that the COM port had an error.
+<B>-2</B> indicates that REXX had an error reading or setting a variable in your script.
+</PRE>
+
+The exceptions to the above rule are the functions RxCommOpen, RxCommWrite, RxCommRead, 
+RxCommDropFuncs, and RxCommVersion.
+
+<P>When an RxComm function fails, it also sets the value of the REXX variable named 
+<B>RxCommError</B> to an error message.
+
+<P>So, here is an example of how a failure in some RxComm function would be handled (except with the 
+above-mentioned functions), and how to display an appropriate error message:
+
+<PRE><CODE>rc = <FONT COLOR=PURPLE>RxCommSomething</FONT>(<FONT class=opt>'myvar.!'</FONT>)
+<FONT COLOR=RED>IF</FONT> rc \== 0 <FONT COLOR=RED>THEN SAY</FONT> RxCommError
+<FONT COLOR=RED>ELSE SAY</FONT> <FONT class=opt>"RxCommSomething() performed successfully!"</FONT>
+</CODE></PRE>
+
+<A NAME="ERROR">When</A> using RxComm with the Reginald REXX interpreter, you can also have most of 
+the RxComm functions raise a USER condition when they fail. This means that you do not have to error 
+check the return of most functions. You can simply trap the USER condition and handle error checking 
+there. This greatly streamlines your code and makes it run faster and is easier to read and modify. 
+To set RxComm to use a USER condition for errors, you must call <A 
+HREF="RxCommInit.htm#RXCOMMINIT">RxCommInit()</A> and pass it the desired USER condition number.
+
+<P>So, here is an example of how a failure in some RxComm function would be handled by trapping the 
+USER condition:
+
+<PRE><CODE><FONT COLOR=#BCBCBC>/* So that we don't need the CALL keyword */</FONT>
+<FONT COLOR=RED>ADDRESS</FONT> NULL
+
+<FONT COLOR=#BCBCBC>/* Tell RxComm we want USER condition 20 for errors, and
+ * use new style error reporting and arguments
+ */</FONT>
+<FONT COLOR=PURPLE>RxCommInit</FONT>(, 20, 1)
+
+<FONT COLOR=#BCBCBC>/* Trap USER 20 */</FONT>
+<FONT COLOR=RED>SIGNAL ON USER</FONT> 20 <FONT COLOR=RED>NAME</FONT> RxCommFail
+
+<FONT COLOR=#BCBCBC>/* Now we can call the RxComm routines without manual error-checking */</FONT>
+<FONT COLOR=PURPLE>RxCommSomething</FONT>(<FONT class=opt>'myvar.!'</FONT>)
+
+<FONT COLOR=#BCBCBC>/* ... Other code here */</FONT> 
+
+<FONT COLOR=RED>RETURN</FONT>
+
+
+<FONT COLOR=#BCBCBC>/* Here's our handler for RxComm errors */</FONT>
+<FONT COLOR=GREEN>RxCommFail:</FONT>
+
+   <FONT COLOR=#BCBCBC>/* Say the name of the RxComm function that failed */</FONT>
+   <FONT COLOR=RED>SAY</FONT> <FONT COLOR=PURPLE>CONDITION</FONT>(<FONT class=opt>'D'</FONT>)
+
+   <FONT COLOR=#BCBCBC>/* Say the error number returned. If 0, this is a REXX
+    * error setting/retrieving a variable. Otherwise, it's
+    * the COM port error number
+    */</FONT>
+   <FONT COLOR=RED>SAY</FONT> <FONT COLOR=PURPLE>CONDITION</FONT>(<FONT class=opt>'E'</FONT>)
+
+   <FONT COLOR=#BCBCBC>/* Say the informative error message */</FONT>
+   <FONT COLOR=RED>SAY</FONT> RxCommError
+
+   <FONT COLOR=RED>RETURN</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

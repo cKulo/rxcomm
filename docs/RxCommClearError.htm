@@ -1,0 +1,96 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommClearError</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommClearError</h1>
+
+<P>Clears the port's error flag to enable additional input and output operations. Also, retrieves information about any com port hardware errors and reports the current status of the port.
+
+<h2>Syntax</h2>
+
+<PRE><code>rc = RxCommClearError(<font class=opt>port</font>, <font class=opt>'error'</font>, <font class=opt>'status'</font>)</code></PRE>
+
+<h2>Args</h2>
+
+<P><font class=opt>port</font> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><font class=opt>error</font> are the characters prepended to the names of the error variables that RxCommClearError sets.
+
+<P><font class=opt>status</font> are the characters prepended to the names of the status variables that RxCommClearError sets.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure clearing the error, or -2 if a failure setting the REXX variables.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Various error variables will be set (to either the value "0" or "1") to indicate the absence or presence of a pecific error condition. For example, the variable named <B>CE_OVERRUN</B> will be set to 1 if there has been a character buffer over-run, or 0 if not. If you supply <FONT class=opt>error</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>error</I></FONT><B>CE_OVERRUN</B> will be set instead of <BN>CE_OVERRUN</B>. Note that <I>error</I> is replaced by whatever variable name you actually pass, so if you pass 'myerror.!' then the variable set is <B>myerror.!CE_OVERRUN</B>).
+
+<P>Here are the error variables set, and what it means if the value is set to "1":
+
+<P><TABLE>
+<TR><TH class=dt>Variable</TH><TH class=dd>When set to "1"</TH></TR>
+<TR><TD class=dt>CE_BREAK</TD><TD class=dd>The hardware detected a break condition.</TD></TR>
+<TR><TD class=dt>CE_DNS</TD><TD class=dd>An attached device is not selected.</TD></TR>
+<TR><TD class=dt>CE_FRAME</TD><TD class=dd>The hardware detected a framing error.</TD></TR>
+<TR><TD class=dt>CE_IOE</TD><TD class=dd>An read/write error occurred with the port.</TD></TR>
+<TR><TD class=dt>CE_MODE</TD><TD class=dd>The requested mode is not supported. If this is set to 1, then all of the other variables will be "0".</TD></TR>
+<TR><TD class=dt>CE_OOP</TD><TD class=dd>An attached device signaled that it is out of paper.</TD></TR>
+<TR><TD class=dt>CE_OVERRUN</TD><TD class=dd>A character-buffer overrun has occurred. The next character is lost.</TD></TR>
+<TR><TD class=dt>CE_PTO</TD><TD class=dd>A time-out occurred on an attached device.</TD></TR>
+<TR><TD class=dt>CE_RXOVER</TD><TD class=dd>An input buffer overflow has occurred. There is either no room in the input buffer, or a character was received after the end-of-file (EOF) character.</TD></TR>
+<TR><TD class=dt>CE_RXPARITY</TD><TD class=dd>The hardware detected a parity error.</TD></TR>
+<TR><TD class=dt>CE_TXFULL</TD><TD class=dd>Your script tried to transmit a character, but the output buffer was full.</TD></TR>
+</TABLE>
+
+<P>Various status variables will be set (to either the value "0" or "1") to indicate the state of a specific port setting. For example, the variable named <B>fCtsHold</B> will be set to 1 if the port is waiting for the CTS signal from an attached device, or 0 if not. If you supply <FONT class=opt>status</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>status</I></FONT><B>fCtsHold</B> will be set instead of <B>fCtsHold</B>. Note that <I>status</I> is replaced by whatever variable name you actually pass, so if you pass 'mystatus.!' then the variable set is <B>mystatus.!fCtsHold</B>).
+
+<P>Here are the status variables set, and what it means if the value is set to "1":
+
+<P><TABLE>
+<TR><TH class=dt>Variable</CENTER></TH><TH class=dd>When set to "1"</TH>
+<TR><TD class=dt>fCtsHold</TD><TD class=dd>The port is waiting for the CTS (clear-to-send) signal to be sent by an attached device.</TD></TR>
+<TR><TD class=dt>fDsrHold</TD><TD class=dd>The port is waiting for the DSR (data-set-ready) signal to be sent by an attached device.</TD></TR>
+<TR><TD class=dt>fRsldHold</TD><TD class=dd>The port is waiting for the RLSD (receive-line-signal-detect) signal to be sent by an attached device.</TD></TR>
+<TR><TD class=dt>fXoffHold</TD><TD class=dd>The port is waiting because an attached device sent an XOFF character.</TD></TR>
+<TR><TD class=dt>fXoffSent</TD><TD class=dd>The port is waiting because it transmitted XOFF character to an attached device.</TD></TR>
+<TR><TD class=dt>fEof</TD><TD class=dd>The end-of-file (EOF) character has been received.</TD></TR>
+<TR><TD class=dt>fTxim</TD><TD class=dd>The port is in the process of transmitting a character you sent via a call to <A HREF="RxCommTransmitChar.htm">RxCommTransmitChar</A>.</TD></TR>
+</TABLE>
+
+<P>Additionally, two other status variables are set, but their values have the following meanings:
+
+<P><TABLE>
+<TR><TH class=dt>Variable</TH><TH class=dd>Meaning</CENTER></TH>
+<TR><TD class=dt>CbInQue</TD><TD class=dd>The number of bytes which an attached device has sent and are waiting for your script to read via <A HREF="RxCommRead.htm">RxCommRead</A>.</TD></TR>
+<TR><TD class=dt>CbOutQue</TD><TD class=dd>The number of bytes that are still in the process of being sent after you call <A HREF="RxCommWrite.htm">RxCommWrite</A>. This value will be zero for a nonoverlapped write. Note that RxComm does not support overlapped writes, so this is always 0.</TD></TR>
+</TABLE>
+
+<h2>Examples</h2>
+
+<PRE><code>
+<font class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</font>
+
+<font class=com>/* Clear errors, and retrieve how many bytes are waiting to be read */</font>
+rc = <font class=func>RxCommClearError</font>(port, <font class=str>'_'</font>, <font class=str>'_'</font>)
+<font class=stmt>if</font> rc \== 0 <font class=stmt>then say</font> <font class=str>'RxCommClearError failed:'</font> RxCommError
+
+<font class=stmt>else do</font>
+   <font class=com>/* Are there bytes waiting to be read? */</font>
+   <font class=stmt>if</font> _CbInQue \== 0 <font class=stmt>then do</font>
+      <font class=com>/* Read the bytes and check for an error */</font>
+      bytes = <font class=func>RxCommRead</font>(port, , _CbInQue)
+      <font class=stmt>if</font> bytes == "" <font class=stmt>then say</font> <font class=str>'RxCommRead failed:'</font> RxCommError
+      <font class=stmt>end
+   end</code>
+</PRE>
+
+</BODY>
+</HTML>

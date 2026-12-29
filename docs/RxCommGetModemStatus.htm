@@ -1,0 +1,68 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommGetModemStatus</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommGetModemStatus</h1>
+
+<P>Retrieves modem control-register values. These include the state of the CTS (clear-to-send) signal, DSR (data-set-ready) signal, the ring indicator signal, and the RLSD (receive-line-signal-detect) signal.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommGetModemStatus(<FONT class=opt>port</FONT>, <FONT class=opt>'status'</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=opt>status</FONT> are the characters prepended to the names of the status variables that RxCommGetModemStatus sets.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure getting the modem status, or -2 if a failure setting the REXX variables.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Various status variables will be set (to either the value "0" or "1") to indicate the state of a specific hardware setting. For example, the variable named <BN>MS_CTS_ON</B> will be set to 1 if the CTS (clear-to-send) signal is on, or 0 if not. If you supply <FONT class=opt>status</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>status</I></FONT><B>MS_CTS_ON</B> will be set instead of <B>MS_CTS_ON</B>. Note that <I>status</I> is replaced by whatever variable name you actually pass, so if you pass 'mystatus.!' then the variable set is <B>mystatus.!MS_CTS_ON</B>).
+
+<P>Here are the status variables set, and what it means if the value is set to "1":
+
+<P><TABLE>
+<TR><TH class=dt>Variable</TH><TH class=dd>When set to "1"</TH>
+<TR><TD class=dt>MS_CTS_ON</TD>
+<TD class=dd>The CTS (clear-to-send) signal is on.</TD></TR>
+<TR><TD class=dt>MS_DSR_ON</TD>
+<TD class=dd>The DSR (data-set-ready) signal is on.</TD></TR>
+<TR><TD class=dt>MS_RING_ON</TD>
+<TD class=dd>The ring indicator signal is on.</TD></TR>
+<TR><TD class=dt>MS_RLSD_ON</TD>
+<TD class=dd>The RLSD (receive-line-signal-detect) signal is on.</TD></TR>
+</TABLE>
+
+<h2>Examples</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Fetch the modem status and let RxComm set some variables */</FONT>
+rc = <FONT class=func>RxCommGetModemStatus</FONT>(port, <FONT class=str>'_'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommGetModemStatus failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Check the variables that RxComm set */</FONT>
+   <FONT class=stmt>if</FONT> _MS_CTS_ON == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The CTS (clear-to-send) signal is on.'</FONT>
+   <FONT class=stmt>if</FONT> _MS_DSR_ON == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The DSR (data-set-ready) signal is on.'</FONT>
+   <FONT class=stmt>if</FONT> _MS_RING_ON == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The ring indicator signal is on.'</FONT>
+   <FONT class=stmt>if</FONT> _MS_RLSD_ON == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The RLSD (receive-line-signal-detect) signal is on.'</FONT>
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

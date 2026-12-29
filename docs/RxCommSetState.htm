@@ -1,0 +1,76 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommSetState</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommSetState</h1>
+
+<P>Configures the specified port's settings. Can set the baud rate, stop bits, handshaking, and other settings. RxCommSetState reinitializes all hardware and control settings, but it does not empty output or input queues.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommSetState(<FONT class=opt>port</FONT>, <FONT class=req>settingsString, dcb</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>settingsString</FONT> is a string containing the name of each setting you wish to change, followed by an equal sign and its new value. The string may contain numerous settings. Here are some of the settings you can change, and the possible values for each:
+
+<P><TABLE>
+<TR><TH class=dt>Value</TH><TH class=dd>Possible settings</TH>
+<TR><TD class=dt>baud</TD>
+<TD class=dd>2400, 9600, etc.</TD></TR>
+<TR><TD class=dt>parity</TD>
+<TD class=dd>"e" = even parity.</TD></TR>
+<TR><TD class=dt>xon</TD>
+<TD class=dd>"on" = Enable XON handshaking.
+<P>"off" = Disable XON handshaking.</TD></TR>
+<TR><TD class=dt>data</TD>
+<TD class=dd>The number of data bits in a byte.</TD></TR>
+<TR><TD class=dt>stop</TD>
+<TD class=dd>1 = one stop bit.</TD></TR>
+</TABLE>
+
+<P><FONT class=opt>dcb</FONT> is prepended to the name of variables that you have setup in the exact same way that <A HREF="RxCommGetState.htm">RxCommGetState</A> returns them. If you pass this arg, you must omit <FONT class=opt>settingsString</FONT>. RxCommGetState will instead look up the variables you have initialized in order to obtain the new settings.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure setting the new configuration.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<h2>Examples</h2>
+
+<PRE><CODE><FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Set the parity, datasize, stop bits, and baud rate, and disable XON handshaking */</FONT>
+rc = <FONT class=func>RxCommSetState</FONT>(port, <FONT class=str>"parity=e data=7 stop=1 xon=off baud=9600"</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommSetState failed:'</FONT> RxCommError
+</CODE></PRE>
+
+Here's an alternative method:
+
+<PRE><CODE><FONT class=com>/* Get the current settings */</FONT>
+rc = <FONT class=func>RxCommGetState</FONT>(port, <FONT class=str>'_'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommGetState failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Set the bit rate and stopbits, and send the new settings to the port */</FONT>
+   _BaudRate = 9600
+   _StopBits = 0 <FONT class=com>/* 1 stopbit */</FONT>
+
+   rc = <FONT class=func>RxCommSetState</FONT>(port, , <FONT class=str>'_'</FONT>)
+   <FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommSetState failed:'</FONT> RxCommError
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

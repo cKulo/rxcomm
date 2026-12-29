@@ -1,0 +1,128 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommGetState</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommGetState</h1>
+
+<P>Retrieves the current configuration of a port. Can retrieve the current baud rate, stop bits, handshaking, and other settings.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommGetState(<FONT class=opt>port</FONT>, <FONT class=opt>'state'</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+
+<P><FONT class=opt>state</FONT> are the characters prepended to the names of the status variables that RxCommGetState sets.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure retrieving the settings, or -2 if a failure setting the REXX variables.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Various state variables will be set to indicate the setting of the port. For example, the variable named <B>BaudRate</B> is set to current baud rate. If you supply <FONT class=opt>state</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>state</I></FONT><B>BaudRate</B> will be set instead of <B>BaudRate</B>. Note that <I>state</I> is replaced by whatever variable name you actually pass, so if you pass 'mystate.!' then the variable set is <B>mystate.!BaudRate</B>).
+
+<P>Here are the state variables set, and what the value of each means:
+
+<P><TABLE>
+<TR><TH class=dt>Variable</TH><TH class=dd>Meaning</TH>
+<TR><TD class=dt>BaudRate</TD>
+<TD class=dd>Specifies whether parity checking is enabled. If a 1, then parity checking is performed and errors are reported.</TD></TR>
+<TR><TD class=dt>XonLim</TD>
+<TD class=dd>Specifies the minimum number of bytes allowed in the input buffer before flow control is activated to inhibit the sender. Note that the sender may transmit characters after the flow control signal has been activated, so this value should never be zero. This assumes that either XON/XOFF, RTS, or DTR input flow control is specified in fInX, fRtsControl, or fDtrControl.</TD></TR>
+<TR><TD class=dt>XoffLim</TD>
+<TD class=dd>Specifies the maximum number of bytes allowed in the input buffer before flow control is activated to allow transmission by the sender. This assumes that either XON/XOFF, RTS, or DTR input flow control is specified in fInX, fRtsControl, or fDtrControl. The maximum number of bytes allowed is calculated by subtracting this value from the size, in bytes, of the input buffer.</TD></TR>
+<TR><TD class=dt>ByteSize</TD>
+<TD class=dd>The number of bits in the bytes transmitted and received.</TD></TR>
+<TR><TD class=dt>fParity</TD>
+<TD class=dd>1 if parity is enabled, or 0 if disabled.</TD></TR>
+<TR><TD class=dt>Parity</TD>
+<TD class=dd>The parity scheme used. This can be set to one of the following values:
+<P>0 = No parity
+<BR>1 = Odd parity
+<BR>2 = Even parity
+<BR>3 = Mark parity
+<BR>4 = Space parity</TD></TR>
+<TR><TD class=dt>StopBits</TD>
+<TD class=dd>The number of stop bits used. This can be set to one of the following values:
+<P>0 = One stop bit.
+<BR>1 = One and a half stop bits.
+<BR>2 = Two stop bits.</TD></TR>
+<TR><TD class=dt>XonChar</TD>
+<TD class=dd>The value of the XON character for both transmission and reception.</TD></TR>
+<TR><TD class=dt>XoffChar</TD>
+<TD class=dd>The value of the XOFF character for both transmission and reception.</TD></TR>
+<TR><TD class=dt>ErrorChar</TD>
+<TD class=dd>The value of the character used to replace bytes received with a parity error.</TD></TR>
+<TR><TD class=dt>fErrorChar</TD>
+<TD class=dd>1 if bytes received with parity errors are replaced with the character specified by ErrorChar, or 0 if not.</TD></TR>
+<TR><TD class=dt>EofChar</TD>
+<TD class=dd>The value of the character used to signal the end of data.</TD></TR>
+<TR><TD class=dt>EvtChar</TD>
+<TD class=dd>The value of the character used to signal an event.</TD></TR>
+<TR><TD class=dt>fOutxCtsFlow</TD>
+<TD class=dd>1 if the CTS (clear-to-send) signal is monitored for output flow control, 0 if not. If this is 1 and CTS is turned off, output is suspended until CTS is sent again.</TD></TR>
+<TR><TD class=dt>fOutxDsrFlow</TD>
+<TD class=dd>1 if the DSR (data-set-ready) signal is monitored for output flow control, 0 if not. If this is 1 and DSR is turned off, output is suspended until DSR is sent again.</TD></TR>
+<TR><TD class=dt>fDtrControl</TD>
+<TD class=dd>The DTR (data-terminal-ready) flow control. This can be set to one of the following values: 
+<P>0 = Disables the DTR line when the device is opened and leaves it disabled.
+<BR>1 = Enables the DTR line when the device is opened and leaves it on.
+<BR>2 = Enables DTR handshaking. If handshaking is enabled, it is an error for your script to adjust the line by using the EscapeCommFunction function.</TD></TR>
+<TR><TD class=dt>fDsrSensitivity</TD>
+<TD class=dd>1 if the port's driver is sensitive to the state of the DSR signal, or 0 if not. If this is 1, then the driver ignores any bytes received, unless the DSR modem input line is high.</TD></TR>
+<TR><TD class=dt>fTXContinueOnXoff</TD>
+<TD class=dd>1 if transmission stops when the input buffer is full and the driver has transmitted the XoffChar character, or 0 if not. If this is 1, transmission continues after the input buffer has come within XoffLim bytes of being full and the driver has transmitted the XoffChar character to stop receiving bytes. If this is 0, transmission does not continue until the input buffer is within XonLim bytes of being empty and the driver has transmitted the XonChar character to resume reception.</TD></TR>
+<TR><TD class=dt>fOutX</TD>
+<TD class=dd>1 if XON/XOFF flow control is used during transmission, or 0 if not. If this is 1, transmission stops when the XoffChar character is received and starts again when the XonChar character is received.</TD></TR>
+<TR><TD class=dt>fInX</TD>
+<TD class=dd>1 if XON/XOFF flow control is used during reception, or 0 if not. If this is 1, the XoffChar character is sent when the input buffer comes within XoffLim bytes of being full, and the XonChar character is sent when the input buffer comes within XonLim bytes of being empty.</TD></TR>
+<TR><TD class=dt>fNull</TD>
+<TD class=dd>1 if whether null bytes are discarded when received, or 0 if not.</TD></TR>
+<TR><TD class=dt>fRtsControl</TD>
+<TD class=dd>The RTS (request-to-send) flow control. This can be set to one of the following values:
+<P>0 = Disables the RTS line when the device is opened and leaves it disabled.
+<BR>1 = Enables the RTS line when the device is opened and leaves it on.
+<BR>2 = Enables RTS handshaking. The driver raises the RTS line when the "type-ahead" (input) buffer is less than one-half full and lowers the RTS line when the buffer is more than three-quarters full. If handshaking is enabled, it is an error for the application to adjust the line by using the EscapeCommFunction function.
+<BR>3 = Specifies that the RTS line will be high if bytes are available for transmission. After all buffered bytes have been sent, the RTS line will be low.</TD></TR>
+
+<TR><TD class=dt>fAbortOnError</TD>
+<TD class=dd>1 if read and write operations are terminated when an error occurs, or 0 if not. If this is 1, then the port terminates all read and write operations with a failure return if an error occurs. Further calls to RxCommRead or RxCommWrite will fail until your script calls <A
+HREF="RxCommClearError.htm">RxCommClearError</A>.</TD></TR>
+</TABLE>
+
+<h2>Examples</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Retrieve some information */</FONT>
+rc = <FONT class=func>RxCommGetState</FONT>(port, <FONT class=str>'_'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommGetState failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Display some of the variables that RxCommGetState set */</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>'Baud rate:'</FONT> _BaudRate
+   <FONT class=stmt>select</FONT>
+
+      <FONT class=stmt>when</FONT> _StopBits = 0 <FONT class=stmt>then say</FONT> <FONT class=str>'Stop bits: 1'</FONT> 
+      <FONT class=stmt>when</FONT> _StopBits = 1 <FONT class=stmt>then say</FONT> <FONT class=str>'Stop bits: 1 and a half'</FONT> 
+      <FONT class=stmt>otherwise say</FONT> <FONT class=str>'Stop bits: 2'</FONT> 
+
+   <FONT class=stmt>end</FONT>
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

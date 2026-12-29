@@ -1,0 +1,44 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommWrite</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommWrite</h1>
+
+<P>Writes a string to a port.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>unwritten = RxCommWrite(<FONT class=opt>port</FONT>, <FONT class=opt>delay</FONT>, <FONT class=req>string</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=opt>delay</FONT> is the amount of milliseconds to delay before writing to the port. If omitted (or 0), then there is no delay.
+
+<P><FONT class=req>string</FONT> is a string of (one or more) characters you wish to write to the port.
+
+<h2>Returns</h2>
+
+<P>The number of characters (ie, bytes) not written (will be 0 if success). Could be non-zero or -1 if a timeout or an error, or non-zero if using overlapped I/O.
+
+<h2>Notes</h2>
+
+<P>If a failure or timeout, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure (other than a timeout) will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Any <A HREF="rxcomtimeout.htm">write timeout</A> you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> will affect RxCommWrite. If the attached device doesn't accept all of the characters you ask for by the time that the timeout expires, then RxCommWrite will return, indicating whatever amount of characters have not been accepted by the attached device during that time.
+
+<P>If not using overlapped I/O, then RxCommWrite will not return until the attached device accepts all of the characters, or you have set a write timeout. (RXComm does not support overlapped I/O at this time).
+
+<P><FONT class=opt>delay</FONT> may be useful for attached devices that require a delay before accepting any response to something the device sent to you. But it is preferable to use <A HREF="RxCommWaitEvent.htm">RxCommWaitEvent</A> to wait for the EV_CTS event (ie, the clear-to-send signal) if the device supports triggering that event. Alternately, you can query if CTS event has happened using <A HREF="RxCommGetMask.htm">RxCommGetMask</A> and do your own waiting if not.
+
+
+<P>If <FONT COLOR=RED>string</FONT> is an empty string, then RxCommWrite does not transmit anything and returns 0.
+
+</BODY>
+</HTML>

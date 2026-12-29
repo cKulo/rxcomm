@@ -1,0 +1,42 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommRead</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommRead</h1>
+
+<P>Reads available data from a port.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>characters = RxCommRead(<FONT class=opt>port</FONT>, <FONT class=req>delay</FONT>, <FONT class=req>amount</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>delay</FONT> is the amount of milliseconds to delay before reading the port. If omitted (or 0), then there is no delay.
+
+<P><FONT class=req>amount</FONT> is the number of characters (bytes) you wish to read from the port. Omit this arg to read only as many characters as the attached device has already sent (and are waiting for you to read).
+
+<h2>Returns</h2>
+
+<P>The characters received from the attached device. Could be an empty string if a failure, or a timeout happens before anything was received from the attached device.
+
+<h2>Notes</h2>
+
+<P>If a failure (other than a timeout), the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>To query if any characters are available to be read, use <A HREF="RxCommClearError.htm#EXAMPLE">RxCommClearError</A> to query the CbInQue variable.
+
+<P>Any <A HREF="RxCommGetTimeouts.htm">read timeout</A> you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> will affect RxCommRead. If the attached device has not sent all of the characters you ask for by the time that the timeout expires, then RxCommRead will return with whatever characters have been received from the attached device during that time.
+
+<P><FONT COLOR=RED>Note:</FONT> If you omit the <FONT COLOR=RED>amount</FONT> arg, then RxCommRead always returns immediately with whatever characters the attached device has already set. RxCommRead never will block, despite any time-out settings. If you specify amount, and ask for more characters than the attached device has sent, then RxCommRead will not return unless you're using overlapped I/O, or have set a read timeout. (RXComm does not support overlapped I/O at this time). Instead, RxCommRead will not return until the attached device has sent as many characters as you requested, or the timeout has expired.
+
+<P><FONT COLOR=RED>delay</FONT> may be useful for attached devices that are slow in sending back data as a response to something you sent to the device. But it is preferable to use <A HREF="RxCommWaitEvent</A> to.htm">RxCommWaitEvent</A> to wait for the EV_DSR event (ie, the data-set-ready signal) if the device supports triggering that event, or wait for the EV_RXCHAR event. Alternately, you can query if any of these events have happened using <A HREF="rxcomgetmask.htm">RxCommGetMask</A> and do your own waiting if not.
+</BODY>
+</HTML>

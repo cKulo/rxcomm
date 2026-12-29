@@ -1,0 +1,71 @@
+body {
+	color: black
+	background-color: white 
+	font-size: 12pt;
+	}
+	
+h1 { 	
+	text-align: left; 
+	text-decoration: underline;
+	color: red;
+	font-size: 12pt;
+	font-weight: bold;
+	font-family: sans-serif
+	}
+
+h2 {
+	text-align: left;
+	color: green;
+	font-size: 12pt;
+	font-weight: bold;
+	font-family: sans-serif
+	}
+
+table {
+	border-style: none;
+	}
+	
+th.dt {
+	vertical-align: bottom;
+	text-align: center; 
+	background-color: #AAAA77 
+	}
+th.dd {
+	vertical-align: bottom;
+	text-align: center; 
+	background-color: #77AAAA 
+	}
+td.dt {
+	text-align: left; 
+	background-color: pink; 
+	}
+td.dd {
+	text-align: left; 
+	background-color: #96AACC 
+	}
+		
+code {
+	color: black;
+	font-size: 10pt;
+	font-weight: bold;
+	font-family: sans-serif
+	}
+	
+font.req {
+	color: red
+	}
+font.opt	{
+	color: blue
+	}
+font.stmt	{
+	color: blue
+	}
+font.str	{
+	color: green
+	}
+font.com	{
+	color: silver
+	}
+font.func	{
+	color: purple
+	}

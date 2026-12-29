@@ -1,0 +1,43 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommConfigDialog</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommConfigDialog</h1>
+
+<P>Displays a configuration dialog box for the port. The dialog may contain settings unique to that port's hardware.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommConfigDialog(<FONT class=opt>port</FONT>, <FONT class=req>name</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A> if you have already opened that port. Omit this arg if you have not yet opened the port.
+
+<P><FONT class=req>name</FONT> is the name of the port, for example "COM1".
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure presenting the dialog.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>The drivers for some ports may not have a configuration dialog.
+
+<h2>Example</h2>
+
+<PRE><CODE>
+<FONT class=com>/* Bring up the dialog for COM3 (which is not yet open) */</FONT>
+rc = <FONT class=func>RxCommConfigDialog</FONT>(, <FONT class=str>"COM3"</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommConfigDialog failed:'</FONT> RxCommError
+</CODE></PRE>
+
+</BODY>
+</HTML>

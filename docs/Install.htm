@@ -1,0 +1,15 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: Installing</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY TEXT=BLACK BGCOLOR=WHITE LINK=RED VLINK=PURPLE ALINK=PURPLE><FONT SIZE=3>
+
+<h1>Installing RxComm</h1>
+
+<P>By running the self-installing utility that produced this book, RXCOMM.DLL (ie, the file containing the REXX-callable RxComm  functions) has already been copied to your System directory. That way, the REXX Interpreter should be able to find it when your REXX script references it.
+
+<P>RxComm supports the Reginald REXX Interpreter's auto-loading feature. If using RxComm with Reginald, and RxComm is setup to be auto-loaded (via Reginald's "REXX Administration Tool"), you do not need to do call <B>RXFUNCADD</B> nor <B>RxCommLoadFuncs</B>. You simply call any RxComm function just as you would any of REXX's built-in functions, starting with a call to <B>RxCommInit</B>. But if you intend to distribute your scripts to others, you should manually call RXFUNCADD and RxCommLoadFuncs.
+
+</BODY>
+</HTML>

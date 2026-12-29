@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommClose</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommClose</h1>
+
+<P>Closes a port opened with RxCommOpen. 
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommClose(<FONT class=opt>port</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure closing the port.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>If your script fails to close any ports, then RxComm will automatically close them when your script terminates.
+
+<P>Passing RxCommClose a port that hasn't been successfully opened is usually harmless, and will result in a 0 being returned.
+
+</BODY>
+</HTML>

@@ -1,0 +1,37 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommFlush</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommFlush</h1>
+
+<P>Flushes all output to the port.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommFlush(<FONT class=opt>port</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure flushing output.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>When using overlapped I/O, data that you write to the port (with <A HREF="RxCommWrite.htm">RxCommWrite</A>) may not be actually sent to the attached device by the time that you return from RxCommWrite. Instead, the port will send the data in the background while your script goes on to do other things. If you subsequently need to wait for the device to have read all of the data you sent, then a call to RxCommFlush will do that.
+
+<P>Any write timeout amount you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> does not affect RxCommFlush, and RxCommFlush will not return until the attached device has read all the data sent to it.
+
+<P><FONT COLOR=RED>Note:</FONT> RxComm does not support overlapped I/O at this time.
+
+</BODY>
+</HTML>

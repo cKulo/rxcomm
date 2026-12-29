@@ -1,0 +1,112 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm 1.4 Functions</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxComm Functions</h1>
+
+<p>These are the functions in the RxComm function library which a REXX script can call. This information is applicable to version 1.4.
+
+<h2>Omitted parameters</h2>
+
+<P>In the Syntax section for each function, when an argument is colored <FONT class=opt>blue</FONT>, then this means that the argument is optional. (ie, You can omit passing it to the function). RxComm will then usually substitute some default value for that argument, or perform some default action. When an argument is colored <FONT class=req>red</FONT>, then you must pass that argument.
+
+<h2>REXX variable names as arguments</h2>
+
+<P>For some RxComm functions, they need to be passed the name of a REXX variable to operate upon.
+
+<P>In the Args section for each function, when part of a REXX variable name is in italics, then this means that the actual passed argument is substituted. For example, let's assume that there is an RxComm function named RxCommSomething() that is passed the name of a REXX stem variable. Its Syntax is shown as so:
+
+<PRE><CODE>rc = RxCommSomething(<FONT class=opt>'preface'</FONT>)</CODE></PRE>
+
+<P>Also, under the Args section of RxCommSomething is the following text:
+
+<P>RxCommSomething sets the variable <I>preface</I>BaudRate to 1.
+
+<P>Now assume that the REXX script calls RxCommSomething as so:
+
+<PRE><CODE>
+rc = <FONT class=func>RxCommSomething</FONT>(<FONT class=opt>'MyVar.'</FONT>)
+</CODE></PRE>
+
+Then for the expression <I>preface</I>BaudRate, RxCommSomething would substitute what was actually passed and it would therefore set the REXX variable <B>MyVar.BaudRate</B> to 1.
+
+<P>Note that normal REXX tail name substitution is performed by RxComm. For example, assume that the REXX script has the following statements:
+
+<PRE><CODE>
+BaudRate = <FONT class=opt>'this'</FONT>
+rc = <FONT class=func>RxCommSomething</FONT>(<FONT class=opt>'MyVar.'</FONT>)
+</CODE></PRE>
+
+Then the REXX variable that RxComm sets to 1 would actually be <B>MyVar.THIS</B>. (ie, "BaudRate" gets substituted with its value). If you wish to avoid this behavior, one technique is to pass a stem name with an exclamation point appended to it, and use exclamation points only with your variable names passed to RxComm, as so:
+
+<PRE><CODE>
+rc = <FONT class=func>RxCommSomething</FONT>(<FONT class=opt>'MyVar.!'</FONT>)
+</CODE></PRE>
+
+This helps circumvent the problem with tail name substitution. Since you probably don't normally use exclamation points in variables used in other places in your script, it's unlikely that you will be using the variable "!BAUDRATE" elsewhere in your script, and therefore do not have to worry about it having some preceding value. So the REXX variable that RxComm sets to 1 would be <B>MyVar.!BaudRate</B>. (ie, The exclamation point is included in the variable name).
+
+<P>In lieu of an exclamation point, you may prefer other characters, including "_", "0", and "1".
+
+<h2>Listing of RxComm functions</h2>
+
+<P><TABLE>
+<TR><TH class=dt>Function</TH><TH class =dd>Purpose</TH>
+<TR><TD class=dt><A HREF="RxCommClearBreak.htm">RxCommClearBreak</A></TD>
+<TD class=dd>Resumes output (that was paused via RxCommSetBreak) on a port, and places the transmission line in a nonbreak state.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommClearError.htm">RxCommClearError</A></TD>
+<TD class=dd>Clears the port's error flag to enable additional input and output operations.
+Also, retrieves information about a com port error and reports the current status of the port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommClose.htm">RxCommClose</A></TD>
+<TD class=dd>Closes an open port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommConfigDialog.htm">RxCommConfigDialog</A></TD>
+<TD class=dd>Displays a configuration dialog box for the port. The dialog may contain settings unique to that port's hardware.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommDropFuncs.htm">RxCommDropFuncs</A></TD>
+<TD class=dd>Unregisters all RxComm functions.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommEscapeFunction.htm">RxCommEscapeFunction</A></TD>
+<TD class=dd>Performs an extended operation on a port such as sending a RTS (request-to-send) signal to an attached device.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommFlush.htm">RxCommFlush</A></TD>
+<TD class=dd>Flushes all output to the port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommGetMask.htm">RxCommGetMask</A></TD>
+<TD class=dd>Retrieves the value of the event mask for a port. This indicates which of various events have occurred, such as a break was detected on input, or a character was received and placed in the input buffer.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommGetModemStatus.htm">RxCommGetModemStatus</A></TD>
+<TD class=dd>Retrieves modem control-register values. These include the state of the CTS (clear-to-send) signal, DSR (data-set-ready) signal, the ring indicator signal, and the RLSD (receive-line-signal-detect) signal.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommGetState.htm">RxCommGetState</A></TD>
+<TD class=dd>Retrieves the current configuration of a port. Can retrieve the current baud rate, stop bits, handshaking, and other settings.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommGetTimeouts.htm">RxCommGetTimeouts</A></TD>
+<TD class=dd>Retrieves the time-out parameters for any read and write operation.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommInit.htm">RxCommInit</A></TD>
+<TD class=dd>Initializes some constant variables in your script, and sets how RxComm handles errors.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A></TD>
+<TD class=dd>Loads the RxComm functions so that a script can call them.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommOpen.htm">RxCommOpen</A></TD>
+<TD class=dd>Opens a port by name (ie, "COM1").</TD></TR>
+<TR><TD class=dt><A HREF="RxCommPurge.htm">RxCommPurge</A></TD>
+<TD class=dd>Discards all characters from the output or input buffer of the
+port, and terminates all reads/writes.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommRead.htm">RxCommRead</A></TD>
+<TD class=dd>Reads available data from a port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommSetBreak.htm">RxCommSetBreak</A></TD>
+<TD class=dd>Suspends output on a port, and places the transmission line in a break state until RxCommClearBreak is called. 
+</TD></TR>
+<TR><TD class=dt><A HREF="RxCommSetMask.htm">RxCommSetMask</A></TD>
+<TD class=dd>Specifies which events you wish monitored for a port, and reported by RxCommWaitEvent by default.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommSetState.htm">RxCommSetState</A></TD>
+<TD class=dd>Configures the specified port's according to the devicecontrol string. Can set the baud rate, stop bits, handshaking, and other settings.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A></TD>
+<TD class=dd>Sets timeouts for reading/writing.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommSetup.htm">RxCommSetup</A></TD>
+<TD class=dd>Sets the size of the internal input and output buffer for the port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommTransmitChar.htm">RxCommTransmitChar</A></TD>
+<TD class=dd>Transmits a specified character ahead of any pending data in the output buffer of the port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommVersion.htm">RxCommVersion</A></TD>
+<TD class=dd>Retrieves the version and revision numbers of RxComm.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommWaitEvent.htm">RxCommWaitEvent</A></TD>
+<TD class=dd>Waits for a specific event to occur on a port.</TD></TR>
+<TR><TD class=dt><A HREF="RxCommWrite.htm">RxCommWrite</A></TD>
+<TD class=dd>Outputs a string to a port.</TD></TR>
+</TABLE>
+</BODY>
+</HTML>

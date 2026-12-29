@@ -1,0 +1,105 @@
+<HTML>
+<HEAD>
+<Title>RxComm Overview</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>Overview</h1>
+
+<p>Assuming that the RXCOMM.DLL file is on your computer in a place where your REXX interpreter can 
+find it, then the first thing your script needs to do is load that DLL file, and make the function 
+named <A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A> available to be called by your script. You can do both of these things at once 
+using the standard RXFUNCADD function as so:
+
+<PRE><CODE>
+<FONT class=com>/* Load RXCOMM.DLL and RxCommLoadFuncs */</FONT>
+rc = <FONT class=func>RXFUNCADD</FONT>(<FONT class=str>'RxCommLoadFuncs'</FONT>, <FONT class=str>'rxcomm'</FONT>, <FONT class=str>'RxCommLoadFuncs'</FONT>)
+<FONT class=stmt>IF</FONT> rc \== 0 <FONT class=stmt>THEN DO</FONT>
+   <FONT class=stmt>SAY</FONT> <FONT class=str>"Failure loading RxComm!"</FONT>
+   <FONT class=stmt>RETURN
+END</FONT>
+</CODE></PRE>
+
+<FONT COLOR=RED>Note:</FONT> If using the Regina or Regina REXX interpreters, you can get a more 
+informative error message by replacing <FONT class=str>"Failure loading RxComm!"</FONT> with <FONT 
+class=func>RXFUNCERRMSG</FONT>().
+
+<P>If the above goes well, you next need to call <A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A> 
+once. This makes all of the other RxComm functions available to be called by your script.
+
+<PRE><CODE>
+<FONT class=com>/* Load all the other RxComm functions */</FONT>
+rc = <FONT class=func>RxCommLoadFuncs</FONT>(1)
+<FONT class=stmt>IF</FONT> rc \== 0 <FONT class=stmt>THEN DO</FONT>
+   <FONT class=stmt>SAY</FONT> <FONT class=str>"Failure loading RxComm functions:" rc</FONT>
+   <FONT class=stmt>RETURN</FONT>
+<FONT class=stmt>END</FONT>
+</CODE></PRE>
+
+If the above goes well, then you're ready to call <A HREF="RxCommInit.htm">RxCommInit</A>. This 
+function is called once to set how you want RxComm to report errors to you, and also whether you 
+wish RxComm's support for event/options strings. You should omit the first arg passed to RxCommInit, 
+and pass a 1 for the third arg.
+
+<P>If you're using the Reginald REXX interpreter, you can tell RxComm that you want it to raise a 
+USER condition whenever an RxComm function fails. For the second arg, you pass the number of the 
+desired USER condition you want raised, for example, pass a 10 to raise USER condition 10.
+
+<PRE><CODE>
+<FONT class=com>/* Tell Reginald to raise USER 10 condition if an RxComm 
+function fails */</FONT> rc = <FONT class=func>RxCommInit</FONT>(, 10, 1) <FONT class=com>/* 
+We no longer have to manually check returns, * including the above call to RxCommInit */</FONT> 
+</CODE></PRE>
+
+If you don't want any USER condition raised (ie, you prefer to manually check the return value of 
+each RxComm function to determine whether it failed), or you're using some other REXX interpreter, 
+then you must omit the second arg:
+
+<PRE><CODE>
+<FONT class=com>/* Do manual error-checking if an RxComm function fails */</FONT>
+rc = <FONT class=func>RxCommInit</FONT>(, , 1)
+<FONT class=stmt>IF</FONT> rc \== 0 <FONT class=stmt>THEN DO</FONT>
+  <FONT class=stmt>SAY</FONT> <FONT class=str>"Failure initialing RxComm:" RxCommError</FONT>
+  <FONT class=stmt>RETURN
+END</FONT>
+</CODE></PRE>
+
+If all of the above goes well, you're now reading to call the other RxComm functions. Typically, the 
+first thing you'll want to do is call <A HREF="RxCommOpen.htm">RxCommOpen</A> to open a COM port. 
+You pass the name of the desired port. (Note that we will use manual error-checking for the 
+following examples. Such error checking is not needed if utilizing Reginald's <A 
+HREF="Errors.htm">USER condition</A>).
+
+<PRE><CODE>
+<FONT class=com>/* Open the COM3 port and check for an error */</FONT>
+port = <FONT class=func>RxCommOpen</FONT>(<FONT class=str>'COM3'</FONT>)
+<FONT class=stmt>IF</FONT> port = -1 <FONT class=stmt>THEN DO</FONT>
+   <FONT class=stmt>SAY</FONT> <FONT class=str>'RxCommOpen failed:'</FONT> RxCommError
+   <FONT class=stmt>RETURN
+END</FONT>
+</CODE></PRE>
+
+After the port successfully opens, you can then call various functions to set the configuration of 
+it, such as <A HREF="RxCommSetup.htm">RxCommSetup</A>,
+<A HREF="RxCommSetState.htm">RxCommSetState</A>, 
+<A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A>, 
+and <A HREF="RxCommSetMask.htm">RxCommSetMask</A> (typically in that order). There are other 
+functions to query the current configuration of settings you change with the above functions.
+
+<P>Once you've got a port open, you can start reading from it with one or more calls to 
+<A HREF="RxCommRead.htm">RxCommRead</A>. You may wish to also utilize 
+<A HREF="RxCommClearError.htm">RxCommClearError</A>, 
+<A HREF="RxCommWaitEvent.htm">RxCommWaitEvent</A>, or 
+<A HREF="RxCommGetModemStatus.htm">RxCommGetModemStatus</A> to help you detect when a device attached to the 
+port has sent you some data. <A HREF="RxCommPurge.htm">RxCommPurge</A> can assist you in discarding 
+data sent to you.
+
+<P>You can also send data to the port (ie, to an attached device) with one or more calls to <A 
+HREF="RxCommWrite.htm">RxCommWrite</A>. You may wish to utilize some of the above functions to assist 
+you in detecting whether the attached device is keeping up with you, or has errors.
+
+<P>Finally, when you're all done using the port, you call <A HREF="RxCommClose.htm">RxCommClose</A>, 
+passing it the port you got from RxCommOpen.
+</BODY>
+</HTML>

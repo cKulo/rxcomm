@@ -1,0 +1,87 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommGetMask</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommGetMask</h1>
+
+<P>Retrieves the value of the event mask for a port. This indicates which of various events have occurred, such as a break was detected on input, or a character was received and placed in the input buffer.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommGetMask(<FONT class=opt>port, 'status'</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=opt>status</FONT> are the characters prepended to the names of the status variables that RxCommGetMask sets.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure getting the events, or -2 if a failure setting the REXX variables.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Various status variables will be set (to either the value "0" or "1") to indicate the state of a specific event. For example, the variable named <B>RXCHAR</B> will be set to 1 if a character is received and placed in the input buffer, or 0 if not. If you supply <FONT class=opt>status</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>status</I></FONT><B>RXCHAR</B> will be set instead of <B>RXCHAR</B>. Note that <I>status</I> is replaced by whatever variable name you actually pass, so if you pass 'mystatus.!' then the variable set is <B>mystatus.!RXCHAR</B>).
+
+<P>Here are the status variables set, and what it means if the value is set to "1":
+
+<P><TABLE>
+<TR><TH class=dt>Value</TH><TH class=dd>When set to 1...</TH>
+<TR><TD class=dt>BREAK</TD>
+<TD class=dd>A break was detected on input.</TD></TR>
+<TR><TD class=dt>CTS</TD>
+<TD class=dd>The CTS (clear-to-send) signal changed state.</TD></TR>
+<TR><TD class=dt>DSR</TD>
+<TD class=dd>The DSR (data-set-ready) signal changed state.</TD></TR>
+<TR><TD class=dt>ERR</TD>
+<TD class=dd>A line-status error occurred. Line-status errors are CE_FRAME, CE_OVERRUN, and CE_RXPARITY.</TD></TR>
+<TR><TD class=dt>RING</TD>
+<TD class=dd>A ring indicator was detected.</TD></TR>
+<TR><TD class=dt>RLSD</TD>
+<TD class=dd>The RLSD (receive-line-signal-detect) signal changed state.</TD></TR>
+<TR><TD class=dt>RXCHAR</TD>
+<TD class=dd>A character was received and placed in the input buffer (to be read with RxCommRead).</TD></TR>
+<TR><TD class=dt>RXFLAG</TD>
+<TD class=dd>An event character was received and placed in the input buffer. You set which is the event character using <A HREF="RxCommSetState</A>.</TD.htm">RxCommSetState</A>.</TD></TR>
+<TR><TD class=dt>TXEMPTY</TD>
+<TD class=dd>The last character in the output buffer was sent. This is applicable only if using overlapped I/O.</TD></TR>
+</TABLE>
+
+<P>Furthermore, RxCommGetMask sets the variable named <B>MASK</B> to any of the above events that were set to 1, each separated by a space. For example, MASK is set to <FONT class=opt>"EV_RXCHAR EV_RING"</FONT> if a character was received and also a ring indicator was detected.
+
+<h2>Examples</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Fetch the modem status and let RxComm set some variables */</FONT>
+rc = <FONT class=func>RxCommGetMask</FONT>(port, <FONT class=str>'_'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommGetMask failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Check the variables that RxComm set */</FONT>
+   <FONT class=stmt>if</FONT> _BREAK == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'A break was detected on input.'</FONT>
+   <FONT class=stmt>if</FONT> _CTS == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The CTS (clear-to-send) signal changed state.'</FONT>
+   <FONT class=stmt>if</FONT> _DSR == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The DSR (data-set-ready) signal changed state.'</FONT>
+   <FONT class=stmt>if</FONT> _RING == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'A ring indicator was detected.'</FONT>
+   <FONT class=stmt>if</FONT> _RLSD == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The RLSD (receive-line-signal-detect) signal changed state.'</FONT>
+   <FONT class=stmt>if</FONT> _RXCHAR == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'A character was received and placed in the input buffer.'</FONT>
+   <FONT class=stmt>if</FONT> _RXFLAG == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'An event character was received and placed in the input buffer.'</FONT>
+   <FONT class=stmt>if</FONT> _TXEMPTY == 1 <FONT class=stmt>then say</FONT> <FONT class=str>'The last character in the output buffer was sent.'</FONT>
+
+   <FONT class=com>/* Display the events that were set above */</FONT>
+   <FONT class=stmt>say</FONT> _MASK
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

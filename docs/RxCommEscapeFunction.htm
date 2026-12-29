@@ -1,0 +1,66 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommEscapeFunction</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommEscapeFunction</h1>
+
+<P>Performs an extended operation on a port such as sending a RTS (request-to-send) signal to an attached device.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommEscapeFunction(<FONT class=opt>port</FONT>, <FONT class=opt>operation</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=opt>operation</FONT> is one of the following:
+
+<P><TABLE>
+<TR><TH class=dt>Value</TH><TH class=dd>Operation</TH>
+<TR><TD class=dt>CLRDTR</TD>
+<TD class=dd>Clears the DTR (data-terminal-ready) signal.</TD></TR>
+<TR><TD class=dt>CLRRTS</TD>
+<TD class=dd>Clears the RTS (request-to-send) signal.</TD></TR>
+<TR><TD class=dt>SETDTR</TD>
+<TD class=dd>Sets the DTR (data-terminal-ready) signal.</TD></TR>
+<TR><TD class=dt>SETRTS</TD>
+<TD class=dd>Sets the RTS (request-to-send) signal.</TD></TR>
+<TR><TD class=dt>SETXOFF</TD>
+<TD class=dd>Causes transmission to act as if an XOFF character has been received.</TD></TR>
+<TR><TD class=dt>SETXON</TD>
+<TD class=dd>Causes transmission to act as if an XON character has been received.</TD></TR>
+<TR><TD class=dt>SETBREAK</TD>
+<TD class=dd>Pauses output and places the transmission line in a break state until either <A HREF="RxCommClearBreak.htm">RxCommClearBreak</A> is called, or RxCommEscapeFunction is called with a CLRBREAK operation. The SETBREAK operation is identical to <A HREF="RxCommSetBreak.htm">RxCommSetBreak</A>. Note that this operation does not flush data that has not been transmitted. It merely pauses output.</TD></TR>
+<TR><TD class=dt>CLRBREAK</TD>
+<TD class=dd>Restores character transmission and places the transmission line in a nonbreak state. The CLRBREAK operation is identical to calling <A HREF="RxCommClearBreak.htm">RxCommClearBreak</A>.</TD></TR>
+<TR><TD class=dt>RESETDEV</TD>
+<TD class=dd>Reset the attached device and port if possible.</TD></TR>
+</TABLE>
+
+<P>If <FONT COLOR=RED>operation</FONT> is omitted, it defaults to "CLRDTR".
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure performing the operation.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<h2>Examples</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Reset the port */</FONT>
+rc = <FONT class=func>RxCommEscapeFunction</FONT>(port, <FONT class=str>'RESETDEV'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommEscapeFunction failed:'</FONT> RxCommError
+</CODE></PRE>
+</BODY>
+</HTML>

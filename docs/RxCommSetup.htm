@@ -1,0 +1,48 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommSetup</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommSetup</h1>
+
+<P>Sets the size of the internal input and output buffer for the port.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommSetup(<FONT class=req>port</FONT>, <FONT class=req>inputSize</FONT>, <FONT class=req>outputSize</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=req>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>inputSize</FONT> is the desired size (in bytes) of the port's internal input buffer.
+
+<P><FONT class=req>outputSize</FONT> is the desired size (in bytes) of the port's internal output buffer.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure setting the buffer sizes.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>After your script opens a port, you can call RxCommSetup to set the communications parameters for the device. If your script does not set them, the port uses the default settings when you call any other RxComm function to receive or send data.
+
+<P>The inputSize and outputSize args specify your desired sizes for the internal buffers used by the port's device driver. For example, YMODEM protocol packets are slightly larger than 1024 bytes. Therefore, a recommended buffer size might be 1200 bytes for YMODEM communications. For Ethernet-based communications, a recommended buffer size might be 1600 bytes, which is slightly larger than a single Ethernet frame. If you ask for a buffer size that is larger than the port's driver allows, then this will cause RxCommSetup to fail.
+
+<h2>Example</h2>
+
+<PRE><CODE><FONT COLOR=#BCBCBC>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT COLOR=#BCBCBC>/* Set the in and out buffers to 1024 bytes */</FONT>
+rc = <FONT COLOR=PURPLE>RxCommSetup</FONT>(port, 1024, 1024)
+<FONT COLOR=RED>if</FONT> rc \== 0 <FONT COLOR=RED>then say</FONT> <FONT class=opt>'RxCommSetup failed:'</FONT> RxCommError
+</CODE></PRE>
+
+</BODY>
+</HTML>

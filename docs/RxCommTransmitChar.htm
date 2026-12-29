@@ -1,0 +1,37 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommTransmitChar</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommTransmitChar</h1>
+
+<P>Transmits a specified character ahead of any pending data in the output buffer of the port.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommTransmitChar(<FONT class=opt>port</FONT>, <FONT class=req>character</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>character</FONT> is the character to transmit.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure transmitting the character.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>RxCommTransmitChar is only useful for when you are using overlapped I/O. Note that RxComm currently does not support overlapped I/O. You should use <A HREF="rxcomwrite.htm">RxCommWrite</A> to normally output characters.
+
+<P>Once RxCommTransmitChar places a character in the output buffer, the character must be transmitted before the RxCommTransmitChar can be called again. If the previous character has not yet been sent, RxCommTransmitChar returns failure. 
+
+</BODY>
+</HTML>

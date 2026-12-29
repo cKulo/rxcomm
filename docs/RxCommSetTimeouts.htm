@@ -1,0 +1,70 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommSetTimeouts</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommSetTimeouts</h1>
+
+<P>Sets timeouts for reading/writing operations.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommSetTimeouts(<FONT class=opt>port</FONT>, <FONT class=opt>readTimeout</FONT>, <FONT class=opt>readMultiplier</FONT>, <FONT class=opt>readConstant</FONT>, <FONT class=opt>writeMultiplier</FONT>, <FONT class=opt>writeConstant</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=opt>readTimeout</FONT> (ReadIntervalTimeout) is the maximum time, in milliseconds, you wish to allow to elapse between the arrival of two characters from an attached device. During a RxCommRead operation, the time period begins when the first character is received. If the interval between the arrival of any two characters exceeds this amount, then RxCommRead returns with any received data up to that point. Passing a 0 for readTimeout means that you do not wish a time-out to be used with RxCommRead.
+
+<P>If you omit readTimeout or specify -1, then the special value of MAXDWORD is used. If you also pass a zero for both readConstant and readMultiplier, this indicates that you want RxCommRead to return immediately with any characters that have already been received, even if no characters have been received. 
+
+<P><FONT class=opt>readMultiplier</FONT> (ReadTotalTimeoutMultiplier) is the multiplier, in milliseconds, used to calculate the total time-out period for RxCommRead. For each call to RxCommRead, this value is multiplied by the number of bytes you have requested to receive. If you omit readMultiplier or specify -1, then the special value of MAXDWORD is used.
+
+<P><FONT class=opt>readConstant</FONT> (ReadTotalTimeoutConstant) is the constant, in milliseconds, used to calculate the total time-out period for RxCommRead. For each call to RxCommRead, this value is added to the product of readMultiplier and your requested number of bytes. If you omit readConstant or specify -1, then the special value of MAXDWORD is used.
+
+<P>If you pass of 0 for both the readMultiplier and readConstant (without omitting readTimeout) then this means that you do not wish total time-outs to be used for RxCommRead.
+
+<P><FONT class=opt>writeMultiplier</FONT> (WriteTotalTimeoutMultiplier) is the multiplier, in milliseconds, used to calculate the total time-out period for RxCommWrite. For each call to RxCommWrite, this value is multiplied by the number of bytes you are sending. If you omit writeMultiplier or specify -1, then the special value of MAXDWORD is used.
+
+<P><FONT class=opt>writeConstant</FONT> (WriteTotalTimeoutConstant) is the constant, in milliseconds, used to calculate the total time-out period for RxCommWrite. For each call to RxCommWrite, this value is added to the product of writeMultiplier and the number of bytes you're sending. If you omit writeConstant or specify -1, then the special value of MAXDWORD is used.
+
+<P>If you pass of 0 for both the writeMultiplier and writeConstant, then this means that you do not wish total time-outs to be used for RxCommWrite.
+
+<h2>Returns</h2>
+
+<P>0 if success, or -1 if a failure setting the timeouts.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>If your script omits both readTimeout and readMultiplier, and passes a value other than 0 for readConstant, one of the following occurs when you call RxCommRead:
+
+<P><OL>
+<LI>If there are any characters in the input buffer, RxCommRead returns immediately with the characters in the buffer. 
+</LI>
+
+<LI>If there are no characters in the input buffer, RxCommRead waits until a character arrives and then returns immediately.</LI>
+
+<LI>If no character arrives within the time specified by readConstant, RxCommRead times out and returns whatever characters have been received.
+</LI></OL>
+
+<h2>Example</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Set RxCommRead to timeout if there is more than 60 milliseconds
+ * between 2 characters received. Do not use timeouts for RxCommWrite
+ */</FONT>
+rc = <FONT class=func>RxCommSetTimeouts</FONT>(port, 60, 0, 0, 0, 0)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommSetTimeouts failed:'</FONT> RxCommError
+</CODE></PRE>
+
+</BODY>
+</HTML>

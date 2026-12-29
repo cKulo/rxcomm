@@ -1,0 +1,62 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommGetTimeouts</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>RxCommGetTimeouts</h1>
+
+<P>Retrieves the time-out parameters for any read and write operation.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>rc = RxCommGetTimeouts(<FONT class=opt>port</FONT>, <FONT class=req>'time'</FONT>)</CODE></PRE>
+
+<h2>Args</h2>
+
+<P><FONT class=opt>port</FONT> is the handle returned by <A HREF="RxCommOpen.htm">RxCommOpen</A>.
+
+<P><FONT class=req>time</FONT> are the characters prepended to the names of the time variables that RxCommGetTimeouts sets.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure getting the events, or -2 if a failure setting the REXX variables.
+
+<h2>Notes</h2>
+
+<P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
+
+<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
+
+<P>Various time variables will be set to the values of the timeout settings. For example, the variable named <B>ReadIntervalTimeout</B> will be set to the timeout for RxCommRead between two consecutive characters received.
+If you supply <FONT COLOR=RED>time</FONT>, then that will be used as part of the name (ie, so the variable named <FONT COLOR=RED><I>time</I></FONT><B>ReadIntervalTimeout</B> will be set instead of <B>ReadIntervalTimeout</B>. Note that <I>time</I> is replaced by whatever variable name you actually pass, so if you pass 'mytime.!' then the variable set is <B>mytime.!ReadIntervalTimeout</B>).
+
+<P>For a description of the various timeout variable names and the meaning of their values, see <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A>.
+
+<h2>Returns</h2>
+
+<P>0 if success, -1 if a failure getting the events, or -2 if a failure setting the REXX variables.
+
+<h2>Examples</h2>
+
+<PRE><CODE>
+<FONT class=com>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT class=com>/* Fetch the timeout variables */</FONT>
+rc = <FONT class=func>RxCommGetTimeouts</FONT>(port, <FONT class=str>'_'</FONT>)
+<FONT class=stmt>if</FONT> rc \== 0 <FONT class=stmt>then say</FONT> <FONT class=str>'RxCommGetTimeouts failed:'</FONT> RxCommError
+
+<FONT class=stmt>else do</FONT>
+
+   <FONT class=com>/* Display the variables that RxComm set */</FONT>
+   <FONT class=stmt>say</FONT> <FONT class=str>'ReadIntervalTimeout ='</FONT> _ReadIntervalTimeout
+   <FONT class=stmt>say</FONT> <FONT class=str>'ReadTotalTimeoutMultiplier ='</FONT> _ReadTotalTimeoutMultiplier
+   <FONT class=stmt>say</FONT> <FONT class=str>'ReadTotalTimeoutConstant ='</FONT> _ReadTotalTimeoutConstant
+   <FONT class=stmt>say</FONT> <FONT class=str>'WriteTotalTimeoutMultiplier ='</FONT> _WriteTotalTimeoutMultiplier
+   <FONT class=stmt>say</FONT> <FONT class=str>'WriteTotalTimeoutConstant ='</FONT> _WriteTotalTimeoutConstant
+
+<FONT class=stmt>end</FONT>
+</CODE></PRE>
+</BODY>
+</HTML>

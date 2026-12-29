@@ -1,0 +1,34 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: RxCommDropFuncs</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD><BODY>
+
+<h1>RxCommDropFuncs</h1>
+
+<P>Deregisters all of the functions in RxComm.
+
+<h2>Syntax</h2>
+
+<PRE><CODE>Call RxCommDropFuncs</CODE></PRE>
+
+<h2>Args</h2>
+
+<P>None.
+
+<h2>Returns</h2>
+
+<P>None.
+
+<h2>Notes</h2>
+
+<P>Needs to be called only once.
+
+<P>After deregistering the RxComm functions, when you again wish to use them, you must
+RXFUNCADD() and call <A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A>.
+
+<P>If using RxComm with the Reginald REXX Interpreter, and RxComm is setup to be auto-loaded
+(via Reginald's "REXX Administration Tool"), then you do not need to call RxCommDropFuncs().
+
+</BODY>
+</HTML>

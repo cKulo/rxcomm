@@ -1,0 +1,41 @@
+<HTML>
+<HEAD>
+<TITLE>RxComm: Timeouts</TITLE>
+<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
+</HEAD>
+<BODY>
+
+<h1>Communication Timeouts</h1>
+
+<p>One important consideration affecting the behavior of read and write operations is time-outs. Time-outs affect read and write operations in the following way. If an operation takes longer than the designated time-out period, the operation is aborted. But there is no explicit error code that is returned by RxCommRead or RxCommWrite. All indicators used to monitor the operation indicate that it completed successfully. The only way to tell that the operation timed out is that the number of characters actually transferred are fewer than the number of characters requested. So, if RxCommRead returns a string containing fewer characters than you requested, then it timed out. If RxCommWrite returns with characters still unwritten, then it timed out.
+
+<P><A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> changes the time-out settings for a port. To retrieve the current time-outs for a port, you can call <A HREF="RxCommGetTimeouts.htm">RxCommGetTimeouts</A>. Your script should retrieve the original time-out settings before modifying them, and then restore them when you're finished with the port. The following example sets new time-outs using RxCommSetTimeouts:
+
+<PRE><CODE><FONT COLOR=#BCBCBC>/* NOTE: Assumes 'port' is the handle from RxCommOpen */</FONT>
+
+<FONT COLOR=#BCBCBC>/* Get the current timeout settings */</FONT>
+rc = <FONT COLOR=PURPLE>RxCommGetTimeouts</FONT>(port, <FONT class=opt>'!'</FONT>)
+<FONT COLOR=RED>say</FONT> <FONT class=opt>'Original ReadIntervalTimeout ='</FONT> !ReadIntervalTimeout
+<FONT COLOR=RED>say</FONT> <FONT class=opt>'Original ReadTotalTimeoutMultiplier ='</FONT> !ReadTotalTimeoutMultiplier
+<FONT COLOR=RED>say</FONT> <FONT class=opt>'Original ReadTotalTimeoutConstant ='</FONT> !ReadTotalTimeoutConstant
+<FONT COLOR=RED>say</FONT> <FONT class=opt>'Original WriteTotalTimeoutMultiplier ='</FONT> !WriteTotalTimeoutMultiplier
+<FONT COLOR=RED>say </FONT><FONT class=opt>'Original WriteTotalTimeoutConstant ='</FONT> !WriteTotalTimeoutConstant
+
+<FONT COLOR=#BCBCBC>/* Change the timeout settings */</FONT>
+rc = <FONT COLOR=PURPLE>rc = RxCommSetTimeouts</FONT>(port, 20, 10, 100, 10, 100)
+</CODE></PRE>
+
+Passing RxCommSetTimeouts timeout values of all zeros causes no time-outs to ever occur. Operations will block until all the requested characters are transferred. The RxCommRead function will not return control to your script until the amount of characters you asked for arrive at the port. The RxCommWrite function will not return until all the characters (in the string you pass) are sent out.
+
+<P>In order for RxCommRead to return when no characters have been sent by the attached device (even if you request a particular amount of characters), omit passing the first arg to RxCommSetTimeouts, and pass a 0 for both the second (ReadTimeoutMultiplier) and third (ReadTimeoutConstant) args. For example, the following causes RxCommRead to return immediately (with whatever data has already been received -- perhaps nothing) without waiting for any new data to arrive:
+
+<PRE><CODE><FONT COLOR=#BCBCBC>/* Change the timeout settings */</FONT>
+rc = <FONT COLOR=PURPLE>RxCommGetTimeouts</FONT>rc = RxCommSetTimeouts(port, , 0, 0, 0, 0)
+</CODE></PRE>
+
+<FONT class=opt>Note:</FONT> Alternately, you can simply omit passing the amount arg to RxCommRead. In that case, RxCommRead always returns immediately with whatever characters the attached device has already set. RxCommRead never will block, despite any time-out settings.
+
+
+<P>Your script should always call RxCommSetTimeouts at least once before using a port. When a port is initially open, it uses default time-outs supplied by the driver, or time-out settings left over from a program previously using that port. If your script assumes that time-outs are set a certain way, and the time-outs are actually different, then read and write operations may never complete or may complete too soon.
+</BODY>
+</HTML>
