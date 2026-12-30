@@ -20,6 +20,7 @@
 #define  HEX2USHORT  18
 #define  HEX2LONG    19
 #define  HEX2ULONG   20
+#define  DEC2HANDLE  99
 
 typedef struct _RXCOMDEV {
 	struct _RXCOMDEV *	next;

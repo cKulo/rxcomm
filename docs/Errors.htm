@@ -28,12 +28,6 @@ above-mentioned functions), and how to display an appropriate error message:
 <FONT COLOR=RED>ELSE SAY</FONT> <FONT class=opt>"RxCommSomething() performed successfully!"</FONT>
 </CODE></PRE>
 
-<A NAME="ERROR">When</A> using RxComm with the Reginald REXX interpreter, you can also have most of 
-the RxComm functions raise a USER condition when they fail. This means that you do not have to error 
-check the return of most functions. You can simply trap the USER condition and handle error checking 
-there. This greatly streamlines your code and makes it run faster and is easier to read and modify. 
-To set RxComm to use a USER condition for errors, you must call <A 
-HREF="RxCommInit.htm#RXCOMMINIT">RxCommInit()</A> and pass it the desired USER condition number.
 
 <P>So, here is an example of how a failure in some RxComm function would be handled by trapping the 
 USER condition:

@@ -29,8 +29,6 @@
 
 <P>If a failure (other than a timeout), the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>To query if any characters are available to be read, use <A HREF="RxCommClearError.htm#EXAMPLE">RxCommClearError</A> to query the CbInQue variable.
 
 <P>Any <A HREF="RxCommGetTimeouts.htm">read timeout</A> you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> will affect RxCommRead. If the attached device has not sent all of the characters you ask for by the time that the timeout expires, then RxCommRead will return with whatever characters have been received from the attached device during that time.

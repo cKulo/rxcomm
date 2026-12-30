@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommClearBreak">
+		<param name="Local" value="RxCommClearBreak.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommClearError">
+		<param name="Local" value="RxCommClearError.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommClose">
+		<param name="Local" value="RxCommClose.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommConfigDialog">
+		<param name="Local" value="RxCommConfigDialog.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommDropFuncs">
+		<param name="Local" value="RxCommDropFuncs.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommEscapeFunction">
+		<param name="Local" value="RxCommEscapeFunction.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommFlush">
+		<param name="Local" value="RxCommFlush.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommGetMask">
+		<param name="Local" value="RxCommGetMask.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommGetModemStatus">
+		<param name="Local" value="RxCommGetModemStatus.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommGetState">
+		<param name="Local" value="RxCommGetState.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommGetTimeouts">
+		<param name="Local" value="RxCommGetTimeouts.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommInit">
+		<param name="Local" value="RxCommInit.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommLoadFuncs">
+		<param name="Local" value="RxCommLoadFuncs.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommOpen">
+		<param name="Local" value="RxCommOpen.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommPurge">
+		<param name="Local" value="RxCommPurge.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommRead">
+		<param name="Local" value="RxCommRead.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommSetBreak">
+		<param name="Local" value="RxCommSetBreak.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommSetMask">
+		<param name="Local" value="RxCommSetMask.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommSetState">
+		<param name="Local" value="RxCommSetState.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommSetTimeouts">
+		<param name="Local" value="RxCommSetTimeouts.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommSetup">
+		<param name="Local" value="RxCommSetup.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommTransmitChar">
+		<param name="Local" value="RxCommTransmitChar.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommVersion">
+		<param name="Local" value="RxCommVersion.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommWaitEvent">
+		<param name="Local" value="RxCommWaitEvent.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="RxCommWrite">
+		<param name="Local" value="RxCommWrite.htm">
+		</OBJECT></UL>
+</BODY></HTML>

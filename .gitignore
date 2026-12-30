@@ -1,0 +1,28 @@
+# MSVC Build-Artefakte
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.idb
+*.res
+
+# Fertige Binaries (gehören in die GitHub Releases, nicht ins Repo)
+*.dll
+*.exe
+
+# HTML Help Workshop temporäre / generierte Dateien
+*.chw
+*.chm
+*.log
+
+# Visual Studio / VS Code User-Einstellungen
+.vs/
+.vscode/
+*.user
+*.suo
+decompiled/
+build/
+x64/
+src/32bit/
+src/64bit/

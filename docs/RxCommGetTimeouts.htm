@@ -27,8 +27,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>Various time variables will be set to the values of the timeout settings. For example, the variable named <B>ReadIntervalTimeout</B> will be set to the timeout for RxCommRead between two consecutive characters received.
 If you supply <FONT COLOR=RED>time</FONT>, then that will be used as part of the name (ie, so the variable named <FONT COLOR=RED><I>time</I></FONT><B>ReadIntervalTimeout</B> will be set instead of <B>ReadIntervalTimeout</B>. Note that <I>time</I> is replaced by whatever variable name you actually pass, so if you pass 'mytime.!' then the variable set is <B>mytime.!ReadIntervalTimeout</B>).
 

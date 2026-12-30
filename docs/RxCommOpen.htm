@@ -11,7 +11,7 @@
 
 <h2>Syntax</h2>
 
-<PRE><CODE>rc = RxCommOpen(<FONT class=opt>port</FONT>)</CODE></PRE>
+<PRE><CODE>handle = RxCommOpen(<FONT class=opt>port</FONT>)</CODE></PRE>
 
 <h2>Args</h2>
 
@@ -19,14 +19,11 @@
 
 <h2>Returns</h2>
 
-<P>0 if success, or -1 if a failure opening the port.
+<P>The port handle if success, or -1 if a failure opening the port.
 
 <h2>Notes</h2>
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
-
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition 
-as per <A HREF="Errors.htm">USER trapping</A>.
 
 </BODY>
 </HTML>

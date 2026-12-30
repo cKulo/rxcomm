@@ -27,8 +27,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>Various status variables will be set (to either the value "0" or "1") to indicate the state of a specific event. For example, the variable named <B>RXCHAR</B> will be set to 1 if a character is received and placed in the input buffer, or 0 if not. If you supply <FONT class=opt>status</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>status</I></FONT><B>RXCHAR</B> will be set instead of <B>RXCHAR</B>. Note that <I>status</I> is replaced by whatever variable name you actually pass, so if you pass 'mystatus.!' then the variable set is <B>mystatus.!RXCHAR</B>).
 
 <P>Here are the status variables set, and what it means if the value is set to "1":

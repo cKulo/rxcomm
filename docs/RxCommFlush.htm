@@ -25,8 +25,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>When using overlapped I/O, data that you write to the port (with <A HREF="RxCommWrite.htm">RxCommWrite</A>) may not be actually sent to the attached device by the time that you return from RxCommWrite. Instead, the port will send the data in the background while your script goes on to do other things. If you subsequently need to wait for the device to have read all of the data you sent, then a call to RxCommFlush will do that.
 
 <P>Any write timeout amount you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> does not affect RxCommFlush, and RxCommFlush will not return until the attached device has read all the data sent to it.

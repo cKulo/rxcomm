@@ -27,8 +27,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>Various status variables will be set (to either the value "0" or "1") to indicate the state of a specific hardware setting. For example, the variable named <BN>MS_CTS_ON</B> will be set to 1 if the CTS (clear-to-send) signal is on, or 0 if not. If you supply <FONT class=opt>status</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>status</I></FONT><B>MS_CTS_ON</B> will be set instead of <B>MS_CTS_ON</B>. Note that <I>status</I> is replaced by whatever variable name you actually pass, so if you pass 'mystatus.!' then the variable set is <B>mystatus.!MS_CTS_ON</B>).
 
 <P>Here are the status variables set, and what it means if the value is set to "1":

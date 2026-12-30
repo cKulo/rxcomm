@@ -29,8 +29,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>After your script opens a port, you can call RxCommSetup to set the communications parameters for the device. If your script does not set them, the port uses the default settings when you call any other RxComm function to receive or send data.
 
 <P>The inputSize and outputSize args specify your desired sizes for the internal buffers used by the port's device driver. For example, YMODEM protocol packets are slightly larger than 1024 bytes. Therefore, a recommended buffer size might be 1200 bytes for YMODEM communications. For Ethernet-based communications, a recommended buffer size might be 1600 bytes, which is slightly larger than a single Ethernet frame. If you ask for a buffer size that is larger than the port's driver allows, then this will cause RxCommSetup to fail.

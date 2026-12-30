@@ -1,0 +1,16 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=RxComm.chm
+Contents file=RxComm.hhc
+Index file=RxComm.hhk
+Default topic=About.htm
+Display compile progress=No
+Full-text search=Yes
+Binary Index=Yes
+Language=0x409 English (United States)
+Title=RxComm 1.5 Reference
+
+[FILES]
+*.htm
+
+[INFOTYPES]

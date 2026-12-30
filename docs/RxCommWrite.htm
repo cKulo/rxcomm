@@ -29,8 +29,6 @@
 
 <P>If a failure or timeout, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure (other than a timeout) will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>Any <A HREF="rxcomtimeout.htm">write timeout</A> you have set with <A HREF="RxCommSetTimeouts.htm">RxCommSetTimeouts</A> will affect RxCommWrite. If the attached device doesn't accept all of the characters you ask for by the time that the timeout expires, then RxCommWrite will return, indicating whatever amount of characters have not been accepted by the attached device during that time.
 
 <P>If not using overlapped I/O, then RxCommWrite will not return until the attached device accepts all of the characters, or you have set a write timeout. (RXComm does not support overlapped I/O at this time).

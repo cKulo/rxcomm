@@ -21,10 +21,6 @@ rc = <FONT class=func>RXFUNCADD</FONT>(<FONT class=str>'RxCommLoadFuncs'</FONT>,
 END</FONT>
 </CODE></PRE>
 
-<FONT COLOR=RED>Note:</FONT> If using the Regina or Regina REXX interpreters, you can get a more 
-informative error message by replacing <FONT class=str>"Failure loading RxComm!"</FONT> with <FONT 
-class=func>RXFUNCERRMSG</FONT>().
-
 <P>If the above goes well, you next need to call <A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A> 
 once. This makes all of the other RxComm functions available to be called by your script.
 
@@ -41,29 +37,6 @@ If the above goes well, then you're ready to call <A HREF="RxCommInit.htm">RxCom
 function is called once to set how you want RxComm to report errors to you, and also whether you 
 wish RxComm's support for event/options strings. You should omit the first arg passed to RxCommInit, 
 and pass a 1 for the third arg.
-
-<P>If you're using the Reginald REXX interpreter, you can tell RxComm that you want it to raise a 
-USER condition whenever an RxComm function fails. For the second arg, you pass the number of the 
-desired USER condition you want raised, for example, pass a 10 to raise USER condition 10.
-
-<PRE><CODE>
-<FONT class=com>/* Tell Reginald to raise USER 10 condition if an RxComm 
-function fails */</FONT> rc = <FONT class=func>RxCommInit</FONT>(, 10, 1) <FONT class=com>/* 
-We no longer have to manually check returns, * including the above call to RxCommInit */</FONT> 
-</CODE></PRE>
-
-If you don't want any USER condition raised (ie, you prefer to manually check the return value of 
-each RxComm function to determine whether it failed), or you're using some other REXX interpreter, 
-then you must omit the second arg:
-
-<PRE><CODE>
-<FONT class=com>/* Do manual error-checking if an RxComm function fails */</FONT>
-rc = <FONT class=func>RxCommInit</FONT>(, , 1)
-<FONT class=stmt>IF</FONT> rc \== 0 <FONT class=stmt>THEN DO</FONT>
-  <FONT class=stmt>SAY</FONT> <FONT class=str>"Failure initialing RxComm:" RxCommError</FONT>
-  <FONT class=stmt>RETURN
-END</FONT>
-</CODE></PRE>
 
 If all of the above goes well, you're now reading to call the other RxComm functions. Typically, the 
 first thing you'll want to do is call <A HREF="RxCommOpen.htm">RxCommOpen</A> to open a COM port. 

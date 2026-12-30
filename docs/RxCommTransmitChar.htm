@@ -27,8 +27,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>RxCommTransmitChar is only useful for when you are using overlapped I/O. Note that RxComm currently does not support overlapped I/O. You should use <A HREF="rxcomwrite.htm">RxCommWrite</A> to normally output characters.
 
 <P>Once RxCommTransmitChar places a character in the output buffer, the character must be transmitted before the RxCommTransmitChar can be called again. If the previous character has not yet been sent, RxCommTransmitChar returns failure. 

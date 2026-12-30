@@ -28,8 +28,6 @@
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.
 
-<P>If using Reginald's USER condition to trap errors, then a failure will raise the USER condition as per <A HREF="Errors.htm">USER trapping</A>.
-
 <P>Various state variables will be set to indicate the setting of the port. For example, the variable named <B>BaudRate</B> is set to current baud rate. If you supply <FONT class=opt>state</FONT>, then that will be used as part of the name (ie, so the variable named <FONT class=opt><I>state</I></FONT><B>BaudRate</B> will be set instead of <B>BaudRate</B>. Note that <I>state</I> is replaced by whatever variable name you actually pass, so if you pass 'mystate.!' then the variable set is <B>mystate.!BaudRate</B>).
 
 <P>Here are the state variables set, and what the value of each means:

@@ -11,13 +11,13 @@
 
 <h2>Syntax</h2>
 
-<PRE><CODE>rc = RxCommInit(<FONT class=opt>'constants'</FONT>, <FONT class=opt>userNumber</FONT>, <FONT class=opt>useRxCommError</FONT>)</CODE></PRE>
+<PRE><CODE>rc = RxCommInit(<FONT class=opt>'constants'</FONT>, , <FONT class=opt>useRxCommError</FONT>)</CODE></PRE>
 
 <h2>Args</h2>
 
 <P><FONT class=opt>constants</FONT> is used only when you don't pass a 1 for <FONT COLOR=RED>useRxCommError</FONT>. This should only be used for old scripts that depend upon old style error reporting (ie, using the variable named <B>Error</B> instead of <B>RxCommError</B>) and old style arguments (ie, bitmasks passed to RxCommSetMask, RxCommWaitEvent, RxComPurge, etc, instead of option strings). You can omit this arg otherwise.
 
-<P><FONT class=opt>userNumber</FONT> is the USER condition number to raise if an RxComm function fails. For example, passing a 1 will use USER condition 1. Omitting this arg will mean that RxComm functions do not raise a condition, and you will have to be manually check the returns from functions to detect any errors. This is applicable only if using the Reginald REXX interpreter.
+<P><FONT class=opt>2nd parameter</FONT> is deprecated and will be ignored.
 
 <P><FONT class=opt>useRxCommError</FONT> is a 1 if you wish RxComm to use new style error reporting and arguments. You should pass a 1 unless you have an old script that depends upon old style error reporting and old style arguments.
 
