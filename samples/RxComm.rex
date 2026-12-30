@@ -1,4 +1,8 @@
 /* Example of RxComm usage */
+
+/* Required for 64-bit Windows HANDLE values */
+numeric digits 20
+
 parse source src
 parse version ver
 say "Running " ver src

@@ -10,6 +10,7 @@
 # Fertige Binaries (gehören in die GitHub Releases, nicht ins Repo)
 *.dll
 *.exe
+*.zip
 
 # HTML Help Workshop temporäre / generierte Dateien
 *.chw
@@ -23,7 +24,9 @@
 *.suo
 decompiled/
 build/
+dist/
 x64/
 src/32bit/
 src/64bit/
 original-32bit/
+.github/

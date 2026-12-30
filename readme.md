@@ -20,9 +20,13 @@
 ### Option 2: Manual Installation
 1. Download **`RxComm.dll`** from the **Releases** section and place it in your ooRexx directory (e.g. `C:\Program Files\ooRexx`) or your script's folder.
 
-## Load and use the functions in your REXX script:
+### Usage Example
+> **Important (64-bit Handles):** Always set `NUMERIC DIGITS 20` at the top of your REXX script. By default, REXX uses `NUMERIC DIGITS 9`, which truncates or converts 64-bit Windows port handles (`HANDLE`) into exponential notation and causes subsequent calls to fail.
 
 ```rexx
+/* Required for 64-bit Windows HANDLE values */
+numeric digits 20
+
 call RxFuncAdd 'RxCommLoadFuncs', 'RXCOMM', 'RxCommLoadFuncs'
 call RxCommLoadFuncs
 

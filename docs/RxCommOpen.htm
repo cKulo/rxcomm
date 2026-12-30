@@ -21,6 +21,16 @@
 
 <P>The port handle if success, or -1 if a failure opening the port.
 
+<div style="background-color: #fff8e6; border-left: 4px solid #f0ad4e; padding: 10px 14px; margin: 12px 0; font-family: Segoe UI, Tahoma, Arial, sans-serif; font-size: 95%;">
+  <strong>Important Note for 64-Bit ooRexx (<code>NUMERIC DIGITS 20</code>):</strong><br>
+  On 64-bit Windows, <code>RxCommOpen</code> returns a 64-bit operating system <code>HANDLE</code> (an unsigned integer up to 20 decimal digits). 
+  Because REXX defaults to <code>NUMERIC DIGITS 9</code>, handles larger than 999,999,999 will be rounded or converted into scientific notation (e.g., <code>1.40737488E+14</code>), causing subsequent calls to <code>RxCommSetState</code>, <code>RxCommWrite</code>, <code>RxCommRead</code>, or <code>RxCommClose</code> to fail.<br><br>
+  Always place <code>NUMERIC DIGITS 20</code> at the beginning of your REXX script before calling <code>RxCommOpen</code>:
+  <pre style="background-color: #f4f4f4; border: 1px solid #ddd; padding: 6px 10px; margin: 6px 0 0 0; font-family: Consolas, Courier New, monospace;">NUMERIC DIGITS 20
+hPort = RxCommOpen('COM3:')</pre>
+</div>
+
+
 <h2>Notes</h2>
 
 <P>If a failure, the <B>RxCommError</B> variable contains an informative error message.

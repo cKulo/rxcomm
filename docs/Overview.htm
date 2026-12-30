@@ -7,6 +7,15 @@
 
 <h1>Overview</h1>
 
+<div style="background-color: #fff8e6; border-left: 4px solid #f0ad4e; padding: 10px 14px; margin: 12px 0; font-family: Segoe UI, Tahoma, Arial, sans-serif; font-size: 95%;">
+  <strong>Important Note for 64-Bit ooRexx (<code>NUMERIC DIGITS 20</code>):</strong><br>
+  On 64-bit Windows, <code>RxCommOpen</code> returns a 64-bit operating system <code>HANDLE</code> (an unsigned integer up to 20 decimal digits). 
+  Because REXX defaults to <code>NUMERIC DIGITS 9</code>, handles larger than 999,999,999 will be rounded or converted into scientific notation (e.g., <code>1.40737488E+14</code>), causing subsequent calls to <code>RxCommSetState</code>, <code>RxCommWrite</code>, <code>RxCommRead</code>, or <code>RxCommClose</code> to fail.<br><br>
+  Always place <code>NUMERIC DIGITS 20</code> at the beginning of your REXX script before calling <code>RxCommOpen</code>:
+  <pre style="background-color: #f4f4f4; border: 1px solid #ddd; padding: 6px 10px; margin: 6px 0 0 0; font-family: Consolas, Courier New, monospace;">NUMERIC DIGITS 20
+hPort = RxCommOpen('COM3:')</pre>
+</div>
+
 <p>Assuming that the RXCOMM.DLL file is on your computer in a place where your REXX interpreter can 
 find it, then the first thing your script needs to do is load that DLL file, and make the function 
 named <A HREF="RxCommLoadFuncs.htm">RxCommLoadFuncs</A> available to be called by your script. You can do both of these things at once 
@@ -45,6 +54,7 @@ following examples. Such error checking is not needed if utilizing Reginald's <A
 HREF="Errors.htm">USER condition</A>).
 
 <PRE><CODE>
+<FONT class=stmt>NUMERIC DIGITS 20</FONT>
 <FONT class=com>/* Open the COM3 port and check for an error */</FONT>
 port = <FONT class=func>RxCommOpen</FONT>(<FONT class=str>'COM3'</FONT>)
 <FONT class=stmt>IF</FONT> port = -1 <FONT class=stmt>THEN DO</FONT>
