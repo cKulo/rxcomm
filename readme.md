@@ -12,8 +12,15 @@
 
 ## Quick Start (ooRexx x64)
 
-1. Download `RxComm.dll` from the **Assets** section below and place it in your ooRexx directory (e.g. `C:\Program Files\ooRexx`) or your script's folder.
-2. Load and use the functions in your REXX script:
+### Option 1: Windows Installer (Recommended)
+1. Download **`RxComm-1.5-x64-Setup.exe`** from the **Releases** section.
+2. Run the installer. It automatically detects your existing ooRexx (x64) installation folder and installs `RxComm.dll`, the HTML documentation (`RxComm.chm`), and sample scripts.
+   *(Note: Because the installer is unsigned, Windows SmartScreen or UAC may show a warning on first launch—click **More info -> Run anyway** to proceed.)*
+
+### Option 2: Manual Installation
+1. Download **`RxComm.dll`** from the **Releases** section and place it in your ooRexx directory (e.g. `C:\Program Files\ooRexx`) or your script's folder.
+
+## Load and use the functions in your REXX script:
 
 ```rexx
 call RxFuncAdd 'RxCommLoadFuncs', 'RXCOMM', 'RxCommLoadFuncs'
