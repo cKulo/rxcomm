@@ -26,3 +26,4 @@ build/
 x64/
 src/32bit/
 src/64bit/
+original-32bit/
