@@ -12,7 +12,7 @@
 
 ## Quick Start (ooRexx x64)
 
-1. Download `RXCOMM.dll` from the **Assets** section below and place it in your ooRexx directory (e.g. `C:\Program Files\ooRexx`) or your script's folder.
+1. Download `RxComm.dll` from the **Assets** section below and place it in your ooRexx directory (e.g. `C:\Program Files\ooRexx`) or your script's folder.
 2. Load and use the functions in your REXX script:
 
 ```rexx
@@ -40,5 +40,5 @@ call RxCommDropFuncs
 Open the **x64 Native Tools Command Prompt for VS** and run:
 
 ```cmd
-cl /LD /O2 /W3 /I"C:\Program Files\ooRexx\api" RXCOMM.c /Fe:RXCOMM.dll /link /DEF:RxComm.def "C:\Program Files\ooRexx\api\rexx.lib" "C:\Program Files\ooRexx\api\rexxapi.lib" user32.lib
+cl /LD /O2 /W3 /I"C:\Program Files\ooRexx\api" RXCOMM.c /Fe:RxComm.dll /link /DEF:RxComm.def "C:\Program Files\ooRexx\api\rexx.lib" "C:\Program Files\ooRexx\api\rexxapi.lib" user32.lib
 ```
